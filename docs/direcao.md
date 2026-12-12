@@ -1,5 +1,7 @@
 # Direção visual e de movimento, dezembro de 2026
 
+> A seção "Movimento" foi substituída por `superpowers/specs/2026-12-11-laboratorio-vivo-design.md`: agora há fundos animados, passagens entre seções e o laboratório. Cor por seção, tipografia e "mostrar funcionando" continuam valendo.
+
 Substitui a versão descrita em `design-audit.md`.
 
 ## Diagnóstico da versão anterior

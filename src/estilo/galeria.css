@@ -1,0 +1,29 @@
+/* Mais projetos: capas vivas, com tamanhos diferentes para a grade ter ritmo */
+.outros > .t-tabs { margin-top: clamp(24px, 3vw, 40px); }
+.outros .galeria { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(32px, 4vw, 60px) clamp(16px, 2vw, 32px); margin-top: clamp(28px, 3.4vw, 48px); }
+.galeria li { grid-column: span 3; }
+.galeria li[hidden] { display: none; }
+.galeria li:is(:nth-child(1), :nth-child(n + 6)) { grid-column: span 6; }
+/* A capa larga tem a mesma altura das quadradas ao lado */
+.galeria li:is(:nth-child(1), :nth-child(n + 6)) canvas { aspect-ratio: 2.09 / 1; }
+.galeria:has(li[hidden]) li:nth-child(n) { grid-column: span 6; }
+.galeria:has(li[hidden]) li:nth-child(n) canvas { aspect-ratio: 2.09 / 1; }
+.galeria li a { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 4px; margin: 0; padding: 0; text-decoration: none; }
+.galeria canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 14px; transition: clip-path 420ms var(--tabs-ease); clip-path: inset(0); }
+.galeria strong { font-size: clamp(1.25rem, 1rem + 0.7vw, 1.75rem); }
+.galeria li span { font-size: 1.0625rem; line-height: 1.4; }
+.galeria li a:focus-visible { outline-offset: 8px; }
+@media (hover: hover) and (pointer: fine) {
+  .galeria li a:hover { background: none; color: inherit; }
+  .galeria li a:hover span:last-child { color: #5d4ba0; }
+  .galeria li a:hover canvas { clip-path: inset(3.5%); }
+  .galeria li a:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+}
+@media (max-width: 900px) {
+  .galeria li:nth-child(n), .galeria:has(li[hidden]) li:nth-child(n) { grid-column: span 6; }
+  .galeria li:nth-child(n) canvas { aspect-ratio: 1 / 1; }
+}
+@media (max-width: 460px) {
+  .galeria li span { font-size: 1rem; }
+  .galeria strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+}

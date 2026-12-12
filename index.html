@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Felipe Rodrigues | Engenharia de Software, IA e Web Fullstack</title>
   <meta name="description" content="Portfólio de Felipe Rodrigues, estudante de Engenharia de Computação na UTFPR. Desenhe um número, veja uma rede neural treinada por ele ler ao vivo e conheça os projetos de software, IA e web fullstack.">
@@ -16,30 +17,37 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://felipe-rodriguesz.github.io/portfolio/">
-  <link rel="icon" href="assets/logo-fr.webp" type="image/webp">
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=mundos-1">
-  <script src="app.js?v=mundos-1" type="module"></script>
+  <link rel="icon" href="/assets/logo-fr.webp" type="image/webp">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/estilo/base.css">
+  <link rel="stylesheet" href="/src/estilo/transicoes.css">
+  <link rel="stylesheet" href="/src/estilo/movimento.css">
+  <link rel="stylesheet" href="/src/estilo/galeria.css">
+  <link rel="stylesheet" href="/src/estilo/laboratorio.css">
+  <script src="/src/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo" data-topo>
-    <a class="marca" href="#inicio" aria-label="Felipe Rodrigues, voltar ao início"><img src="assets/logo-fr.webp" alt="" width="88" height="88"></a>
+    <a class="marca" href="#inicio" aria-label="Felipe Rodrigues, voltar ao início"><img src="/assets/logo-fr.webp" alt="" width="88" height="88"></a>
     <nav aria-label="Navegação principal">
       <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
+      <a href="#laboratorio">Laboratório</a>
       <a href="#contato">Contato</a>
+      <span class="topo-marca" aria-hidden="true"></span>
     </nav>
   </header>
 
   <main id="conteudo">
     <section class="hero" id="inicio" data-fundo="violeta" aria-labelledby="nome">
+      <div class="fundo" data-fundo-vivo="fibras" aria-hidden="true"></div>
       <h1 id="nome" aria-label="Felipe Rodrigues">
-        <span class="nome nome-atras" aria-hidden="true"><span>Felipe</span></span>
-        <span class="nome nome-frente" aria-hidden="true"><span>Rodrigues</span></span>
+        <span class="nome nome-atras" aria-hidden="true"><span data-peso="850 112 330">Felipe</span></span>
+        <span class="nome nome-frente" aria-hidden="true"><span data-peso="850 112 330">Rodrigues</span></span>
       </h1>
-      <div class="retrato"><img src="assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high"></div>
+      <div class="retrato"><img src="/assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high"></div>
       <div class="hero-texto">
         <p>Estudo Engenharia de Computação na UTFPR, em Apucarana. Trabalho com engenharia de software, inteligência artificial e web fullstack.</p>
         <div class="acoes">
@@ -60,6 +68,7 @@
         <div class="lousa-acoes">
           <button class="botao botao-contorno" type="button" data-exemplo>Mostrar um exemplo</button>
           <button class="botao-texto" type="button" data-limpar disabled>Limpar</button>
+          <a class="link" href="#laboratorio">Usar no laboratório</a>
         </div>
       </div>
       <div class="visao">
@@ -76,10 +85,12 @@
 
     <div id="projetos">
       <section class="projeto meiu" data-fundo="meiu" aria-labelledby="meiu-titulo">
+        <div class="fundo" data-fundo-vivo="relevo" aria-hidden="true"></div>
         <div class="projeto-texto">
-          <h2 id="meiu-titulo">MEIU</h2>
+          <h2 id="meiu-titulo" data-peso="800 118 260">MEIU</h2>
           <p class="resumo">Um sistema da UTFPR para a Secretaria de Meio Ambiente de Apucarana registrar, receber e pesar resíduos têxteis.</p>
           <div class="etapas" role="tablist" aria-label="O caminho de um resíduo no sistema" aria-orientation="vertical" data-etapas>
+            <span class="etapas-marca" aria-hidden="true"></span>
             <button type="button" role="tab" id="etapa-1" aria-controls="tela-1" aria-selected="true"><strong>Registro</strong><span>Quem gera o resíduo informa tipo e quantidade, sem CPF nem CNPJ.</span></button>
             <button type="button" role="tab" id="etapa-2" aria-controls="tela-2" aria-selected="false" tabindex="-1"><strong>Protocolo</strong><span>O sistema devolve um QR Code para apresentar no ponto de coleta.</span></button>
             <button type="button" role="tab" id="etapa-3" aria-controls="tela-3" aria-selected="false" tabindex="-1"><strong>Conferência</strong><span>O operador confere o material e registra o peso real ao lado do declarado.</span></button>
@@ -87,10 +98,10 @@
           </div>
         </div>
         <div class="palco" data-palco>
-          <div class="tela celular" role="tabpanel" id="tela-1" aria-labelledby="etapa-1" data-ativa><img src="assets/projetos/meiu-registro.webp" alt="Tela do formulário com a escolha do tipo de resíduo" width="640" height="1385" loading="lazy"></div>
-          <div class="tela celular" role="tabpanel" id="tela-2" aria-labelledby="etapa-2"><img src="assets/projetos/meiu-protocolo.webp" alt="Tela de registro confirmado, com protocolo e QR Code" width="640" height="1385" loading="lazy"></div>
-          <div class="tela janela" role="tabpanel" id="tela-3" aria-labelledby="etapa-3"><img src="assets/projetos/meiu-conferencia.webp" alt="Painel com peso declarado e peso recebido dos pedidos" width="1600" height="1025" loading="lazy"></div>
-          <div class="tela janela" role="tabpanel" id="tela-4" aria-labelledby="etapa-4"><img src="assets/projetos/meiu-relatorio.webp" alt="Tela de relatórios com filtros e totais" width="1600" height="1025" loading="lazy"></div>
+          <div class="tela celular" role="tabpanel" id="tela-1" aria-labelledby="etapa-1" data-ativa><img src="/assets/projetos/meiu-registro.webp" alt="Tela do formulário com a escolha do tipo de resíduo" width="640" height="1385" loading="lazy"></div>
+          <div class="tela celular" role="tabpanel" id="tela-2" aria-labelledby="etapa-2"><img src="/assets/projetos/meiu-protocolo.webp" alt="Tela de registro confirmado, com protocolo e QR Code" width="640" height="1385" loading="lazy"></div>
+          <div class="tela janela" role="tabpanel" id="tela-3" aria-labelledby="etapa-3"><img src="/assets/projetos/meiu-conferencia.webp" alt="Painel com peso declarado e peso recebido dos pedidos" width="1600" height="1025" loading="lazy"></div>
+          <div class="tela janela" role="tabpanel" id="tela-4" aria-labelledby="etapa-4"><img src="/assets/projetos/meiu-relatorio.webp" alt="Tela de relatórios com filtros e totais" width="1600" height="1025" loading="lazy"></div>
         </div>
         <div class="projeto-rodape">
           <p>Desenvolvi a fase IV sobre o trabalho das equipes anteriores, com testes de ponta a ponta. O piloto real é o próximo passo. As telas usam dados fictícios.</p>
@@ -100,7 +111,8 @@
       </section>
 
       <section class="projeto devroast" data-fundo="devroast" aria-labelledby="devroast-titulo">
-        <h2 id="devroast-titulo">DevRoast</h2>
+        <div class="fundo" data-fundo-vivo="terminal" aria-hidden="true"></div>
+        <h2 id="devroast-titulo" data-peso="800 118 260">DevRoast</h2>
         <p class="resumo">Você cola um código e a IA devolve nota, problemas e uma versão corrigida. No modo roast, sem nenhuma delicadeza. Os piores vão para o ranking.</p>
         <div class="comparador" data-comparador>
           <pre class="codigo codigo-depois" role="group" aria-label="Código corrigido"><code>app.get('/tasks', async (req, res) =&gt; {
@@ -120,9 +132,9 @@
         </div>
         <p class="legenda"><span>Arraste para ver a correção</span><span>Exemplo ilustrativo</span></p>
         <div class="veredito">
-          <p class="nota"><strong>1,8</strong> de 10</p>
-          <p class="fala" aria-live="polite" data-fala>Juntar a entrada do usuário ao SQL permite injeção. Passe o valor como parâmetro da consulta.</p>
-          <button class="chave" type="button" role="switch" aria-checked="false" data-roast><span class="trilho" aria-hidden="true"></span>Modo roast</button>
+          <p class="nota"><strong class="t-digit-group" data-nota>1,8</strong> de 10</p>
+          <p class="fala t-text-swap" aria-live="polite" data-fala>Juntar a entrada do usuário ao SQL permite injeção. Passe o valor como parâmetro da consulta.</p>
+          <button class="chave" type="button" role="switch" aria-checked="false" data-roast><span class="trilho t-toggle" data-on="false" aria-hidden="true"><span class="t-toggle-thumb"></span></span>Modo roast</button>
         </div>
         <div class="projeto-rodape">
           <p>A resposta do modelo é validada antes de ir para o banco. Nasceu na NLW da Rocketseat.</p>
@@ -132,12 +144,13 @@
       </section>
 
       <section class="projeto tarefas" data-fundo="tarefas" aria-labelledby="tarefas-titulo">
-        <h2 id="tarefas-titulo">Gerenciador de tarefas</h2>
+        <div class="fundo" data-fundo-vivo="pontos" aria-hidden="true"></div>
+        <h2 id="tarefas-titulo" data-peso="800 118 260">Gerenciador de tarefas</h2>
         <p class="resumo">O caminho completo de uma aplicação web: tela, API, banco de dados e testes. Cada pessoa tem sua conta e só enxerga as próprias tarefas.</p>
-        <div class="vitrine">
-          <img class="vitrine-desktop" src="assets/projetos/tarefas-desktop.webp" alt="Painel com formulário de nova tarefa e três tarefas em cartões" width="1440" height="900" loading="lazy">
-          <img class="vitrine-celular" src="assets/projetos/tarefas-celular.webp?v=2" alt="O mesmo painel no celular" width="640" height="1385" loading="lazy">
-        </div>
+        <div class="vitrine t-tilt" data-inclina><div class="vitrine-cena t-tilt-card">
+          <img class="vitrine-desktop" src="/assets/projetos/tarefas-desktop.webp" alt="Painel com formulário de nova tarefa e três tarefas em cartões" width="1440" height="900" loading="lazy">
+          <img class="vitrine-celular" src="/assets/projetos/tarefas-celular.webp?v=2" alt="O mesmo painel no celular" width="640" height="1385" loading="lazy">
+        </div></div>
         <div class="projeto-rodape">
           <p>Login com JWT em cookie HttpOnly, API documentada com Swagger e testes de integração em Jest.</p>
           <p class="feito-com">Node.js, Express e PostgreSQL</p>
@@ -147,22 +160,30 @@
 
       <section class="outros" data-fundo="papel" aria-labelledby="outros-titulo">
         <h2 id="outros-titulo">Mais projetos</h2>
-        <ul>
-          <li><a href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer"><strong>InvestPlan</strong><span>Planejador de orçamento com Facade e Strategy, feito em grupo</span><span>Python</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer"><strong>Monitor de preços</strong><span>Bot do Telegram que consulta na hora um produto da Amazon Brasil</span><span>Python, Playwright</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/nodejs-tasks-api" target="_blank" rel="noopener noreferrer"><strong>Tasks API</strong><span>API REST sem framework nem dependências</span><span>Node.js</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/SistemaPagamentos" target="_blank" rel="noopener noreferrer"><strong>SistemaPagamentos</strong><span>Aluguéis e reservas com regras testadas, em dupla</span><span>Java, JUnit</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/CompiladorGYH-ANTLR" target="_blank" rel="noopener noreferrer"><strong>Compilador GYH</strong><span>Traduz uma linguagem da disciplina para C, em dupla</span><span>Java, ANTLR</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/Simulador-Mips" target="_blank" rel="noopener noreferrer"><strong>Simulador MIPS</strong><span>Registradores e memória a cada instrução</span><span>Python, GTK 3</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/Projeto-ComunicacaoDeDados" target="_blank" rel="noopener noreferrer"><strong>Comunicação óptica</strong><span>Dois Arduinos trocando dados por luz, em grupo</span><span>C++, Arduino</span></a></li>
-          <li><a href="https://github.com/felipe-rodriguesz/microprocessador_2D" target="_blank" rel="noopener noreferrer"><strong>Simulação térmica 2D</strong><span>Transferência de calor em um chip</span><span>Fortran, MATLAB</span></a></li>
+        <div class="t-tabs" role="group" aria-label="Filtrar projetos por categoria" data-categorias>
+          <span class="t-tabs-pill" aria-hidden="true"></span>
+          <button class="t-tab" type="button" aria-pressed="true" value="todos">Todos</button>
+          <button class="t-tab" type="button" aria-pressed="false" value="aplicacoes">Aplicações</button>
+          <button class="t-tab" type="button" aria-pressed="false" value="sistemas">Sistemas</button>
+          <button class="t-tab" type="button" aria-pressed="false" value="fisica">Física e hardware</button>
+        </div>
+        <p class="so-leitor" role="status" data-contagem></p>
+        <ul class="galeria" data-galeria>
+          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer"><canvas data-capa="orcamento" width="480" height="360" aria-hidden="true"></canvas><strong>InvestPlan</strong><span>Planejador de orçamento com Facade e Strategy, feito em grupo</span><span>Python</span></a></li>
+          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer"><canvas data-capa="precos" width="480" height="360" aria-hidden="true"></canvas><strong>Monitor de preços</strong><span>Bot do Telegram que consulta na hora um produto da Amazon Brasil</span><span>Python, Playwright</span></a></li>
+          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/nodejs-tasks-api" target="_blank" rel="noopener noreferrer"><canvas data-capa="api" width="480" height="360" aria-hidden="true"></canvas><strong>Tasks API</strong><span>API REST sem framework nem dependências</span><span>Node.js</span></a></li>
+          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/SistemaPagamentos" target="_blank" rel="noopener noreferrer"><canvas data-capa="reservas" width="480" height="360" aria-hidden="true"></canvas><strong>Sistema<wbr>Pagamentos</strong><span>Aluguéis e reservas com regras testadas, em dupla</span><span>Java, JUnit</span></a></li>
+          <li data-categoria="sistemas"><a href="https://github.com/felipe-rodriguesz/CompiladorGYH-ANTLR" target="_blank" rel="noopener noreferrer"><canvas data-capa="compilador" width="480" height="360" aria-hidden="true"></canvas><strong>Compilador GYH</strong><span>Traduz uma linguagem da disciplina para C, em dupla</span><span>Java, ANTLR</span></a></li>
+          <li data-categoria="sistemas"><a href="https://github.com/felipe-rodriguesz/Simulador-Mips" target="_blank" rel="noopener noreferrer"><canvas data-capa="registradores" width="480" height="360" aria-hidden="true"></canvas><strong>Simulador MIPS</strong><span>Registradores e memória a cada instrução</span><span>Python, GTK 3</span></a></li>
+          <li data-categoria="fisica"><a href="https://github.com/felipe-rodriguesz/Projeto-ComunicacaoDeDados" target="_blank" rel="noopener noreferrer"><canvas data-capa="luz" width="480" height="360" aria-hidden="true"></canvas><strong>Comunicação óptica</strong><span>Dois Arduinos trocando dados por luz, em grupo</span><span>C++, Arduino</span></a></li>
+          <li data-categoria="fisica"><a href="https://github.com/felipe-rodriguesz/microprocessador_2D" target="_blank" rel="noopener noreferrer"><canvas data-capa="calor" width="480" height="360" aria-hidden="true"></canvas><strong>Simulação térmica 2D</strong><span>Transferência de calor em um chip</span><span>Fortran, MATLAB</span></a></li>
         </ul>
       </section>
     </div>
 
     <section class="sobre" id="sobre" data-fundo="papel" aria-labelledby="sobre-titulo">
       <h2 id="sobre-titulo">Aprender, construir e entender como funciona</h2>
-      <div class="sobre-texto">
+      <div class="sobre-texto" data-acende>
         <p>Na Engenharia de Computação, encontrei espaço para unir programação e resolução de problemas. Hoje meu foco está em engenharia de software, inteligência artificial e desenvolvimento web fullstack.</p>
         <p>Também faço parte da RoboAP, a equipe de competição de robótica da UTFPR, onde trabalho no software de robôs autônomos. Lá e nos projetos em grupo, aprendi a investigar erros, testar soluções e trabalhar com pessoas de áreas diferentes.</p>
       </div>
@@ -175,31 +196,66 @@
           <button type="button" aria-pressed="false" value="tarefas">Gerenciador de tarefas</button>
         </div>
         <ul class="tecnologias" data-tecnologias>
-          <li data-em="meiu devroast"><img src="assets/skills/typescript.svg" alt="" width="28" height="28">TypeScript</li>
-          <li data-em="tarefas"><img src="assets/skills/javascript.svg" alt="" width="28" height="28">JavaScript</li>
-          <li data-em="meiu devroast"><img src="assets/skills/react.svg" alt="" width="28" height="28">React</li>
-          <li data-em="devroast"><img src="assets/skills/nextjs.svg" alt="" width="28" height="28">Next.js</li>
-          <li data-em="tarefas"><img src="assets/skills/html5.svg" alt="" width="28" height="28">HTML e CSS</li>
-          <li data-em="meiu tarefas"><img src="assets/skills/nodejs.svg" alt="" width="28" height="28">Node.js</li>
-          <li data-em="meiu"><img src="assets/skills/nestjs.svg" alt="" width="28" height="28">NestJS</li>
-          <li data-em="tarefas"><img src="assets/skills/express.svg" alt="" width="28" height="28">Express</li>
-          <li data-em="meiu devroast tarefas"><img src="assets/skills/postgresql.svg" alt="" width="28" height="28">PostgreSQL</li>
-          <li data-em="meiu devroast"><img src="assets/skills/docker.svg" alt="" width="28" height="28">Docker</li>
-          <li data-em="leopanet"><img src="assets/skills/python.svg" alt="" width="28" height="28">Python</li>
-          <li data-em="leopanet"><img src="assets/skills/pytorch.svg" alt="" width="28" height="28">PyTorch</li>
-          <li data-em="leopanet"><img src="assets/skills/scikitlearn.svg" alt="" width="28" height="28">scikit-learn</li>
-          <li data-em="meiu devroast leopanet tarefas"><img src="assets/skills/git.svg" alt="" width="28" height="28">Git</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/typescript.svg" alt="" width="28" height="28">TypeScript</li>
+          <li data-em="tarefas"><img src="/assets/skills/javascript.svg" alt="" width="28" height="28">JavaScript</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/react.svg" alt="" width="28" height="28">React</li>
+          <li data-em="devroast"><img src="/assets/skills/nextjs.svg" alt="" width="28" height="28">Next.js</li>
+          <li data-em="tarefas"><img src="/assets/skills/html5.svg" alt="" width="28" height="28">HTML e CSS</li>
+          <li data-em="meiu tarefas"><img src="/assets/skills/nodejs.svg" alt="" width="28" height="28">Node.js</li>
+          <li data-em="meiu"><img src="/assets/skills/nestjs.svg" alt="" width="28" height="28">NestJS</li>
+          <li data-em="tarefas"><img src="/assets/skills/express.svg" alt="" width="28" height="28">Express</li>
+          <li data-em="meiu devroast tarefas"><img src="/assets/skills/postgresql.svg" alt="" width="28" height="28">PostgreSQL</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/docker.svg" alt="" width="28" height="28">Docker</li>
+          <li data-em="leopanet"><img src="/assets/skills/python.svg" alt="" width="28" height="28">Python</li>
+          <li data-em="leopanet"><img src="/assets/skills/pytorch.svg" alt="" width="28" height="28">PyTorch</li>
+          <li data-em="leopanet"><img src="/assets/skills/scikitlearn.svg" alt="" width="28" height="28">scikit-learn</li>
+          <li data-em="meiu devroast leopanet tarefas"><img src="/assets/skills/git.svg" alt="" width="28" height="28">Git</li>
         </ul>
         <p class="ferramentas-nota">Nos projetos da graduação também usei Java, C++ e Fortran.</p>
       </div>
     </section>
 
+    <section class="laboratorio" id="laboratorio" data-fundo="tinta" aria-labelledby="laboratorio-titulo">
+      <h2 id="laboratorio-titulo" data-peso="800 118 260">Laboratório</h2>
+      <p class="resumo">O número que você desenhou é a matéria-prima. Escolha no que ele se transforma e mexa nos controles.</p>
+      <div class="t-tabs" role="tablist" aria-label="Categorias do laboratório" data-lab-categorias>
+        <span class="t-tabs-pill" aria-hidden="true"></span>
+        <button class="t-tab" type="button" role="tab" id="lab-fundo" aria-controls="lab-painel" aria-selected="true" value="fundo">Fundo</button>
+        <button class="t-tab" type="button" role="tab" id="lab-forma" aria-controls="lab-painel" aria-selected="false" tabindex="-1" value="forma">Forma</button>
+        <button class="t-tab" type="button" role="tab" id="lab-textura" aria-controls="lab-painel" aria-selected="false" tabindex="-1" value="textura">Textura</button>
+        <button class="t-tab" type="button" role="tab" id="lab-som" aria-controls="lab-painel" aria-selected="false" tabindex="-1" value="som">Som</button>
+      </div>
+      <div class="lab-mesa" role="tabpanel" id="lab-painel" aria-labelledby="lab-fundo">
+        <div class="lab-palco">
+          <canvas data-lab-palco role="img" aria-label="Resultado do laboratório"></canvas>
+          <p class="lab-aviso" data-lab-aviso hidden></p>
+        </div>
+        <div class="lab-controles">
+          <div class="lab-desenho">
+            <canvas data-lab-lousa width="360" height="360" role="img" aria-label="Área pequena de desenho. Use o mouse ou o dedo para trocar o número."></canvas>
+            <div>
+              <p class="lab-leitura" role="status"><span class="t-text-swap" data-lab-leitura>Este 3 é um exemplo.</span></p>
+              <p class="lab-dica">Desenhe por cima para trocar.</p>
+            </div>
+          </div>
+          <fieldset class="lab-grupo"><legend data-lab-legenda>Estilo</legend><div class="lab-opcoes" data-lab-estilos></div></fieldset>
+          <fieldset class="lab-grupo"><legend>Cores</legend><div class="lab-opcoes lab-cores" data-lab-cores></div></fieldset>
+          <div class="lab-faixas" data-lab-faixas></div>
+          <div class="lab-acoes">
+            <button class="botao" type="button" data-lab-principal><span class="t-morph" data-lab-rotulo>Baixar imagem</span></button>
+            <button class="botao-texto" type="button" data-lab-sortear>Sortear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contato" id="contato" data-fundo="violeta" aria-labelledby="contato-titulo">
-      <h2 id="contato-titulo">Vamos conversar?</h2>
+      <div class="fundo" data-fundo-vivo="ondas" aria-hidden="true"></div>
+      <h2 id="contato-titulo" data-peso="800 108 260">Vamos conversar?</h2>
       <p>Sobre software, IA, um dos projetos ou uma oportunidade.</p>
       <div class="email">
         <a href="mailto:felipe7rodrigues54@gmail.com">felipe7rodrigues54@gmail.com</a>
-        <button class="botao" type="button" data-copiar="felipe7rodrigues54@gmail.com"><span data-rotulo>Copiar e-mail</span></button>
+        <button class="botao" type="button" data-copiar="felipe7rodrigues54@gmail.com"><span class="t-morph" data-rotulo>Copiar e-mail</span></button>
         <span class="joinha" aria-hidden="true" data-joinha></span>
         <span class="so-leitor" role="status" data-aviso></span>
       </div>

@@ -1,0 +1,88 @@
+/* Fundos vivos, passagens e o que mudou nas seções por causa deles. */
+
+/* Sem JavaScript, o que depende dele some em vez de virar caixa vazia */
+html:not(.js) :is(.laboratorio, .galeria canvas, .lousa, .visao, [href='#laboratorio']) { display: none; }
+
+/* Fundos: ficam sob o conteúdo e nunca capturam o cursor */
+[data-fundo] { position: relative; }
+.fundo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 900ms ease; }
+.fundo[data-vivo] { opacity: 1; }
+.projeto, .contato, .laboratorio { isolation: isolate; }
+.projeto > :not(.fundo, .passagem), .contato > :not(.fundo, .passagem) { position: relative; z-index: 1; }
+
+.hero .fundo { z-index: -1; -webkit-mask-image: linear-gradient(100deg, #0003, #000 55%); mask-image: linear-gradient(100deg, #0003, #000 55%); }
+.meiu .fundo { inset: 0 0 auto; height: min(100%, 130svh); -webkit-mask-image: linear-gradient(#000 45%, #0000); mask-image: linear-gradient(#000 45%, #0000); }
+.devroast .fundo { inset: 0 0 auto; height: min(100%, 110svh); -webkit-mask-image: linear-gradient(75deg, #0004 20%, #000 75%), linear-gradient(#000 30%, #0000 95%); mask-image: linear-gradient(75deg, #0004 20%, #000 75%), linear-gradient(#000 30%, #0000 95%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.tarefas .fundo { inset: 0 0 auto; height: min(100%, 110svh); -webkit-mask-image: linear-gradient(80deg, #0002 25%, #000 80%); mask-image: linear-gradient(80deg, #0002 25%, #000 80%); }
+.contato .fundo { -webkit-mask-image: linear-gradient(#0000, #000 45%); mask-image: linear-gradient(#0000, #000 45%); }
+
+/* Letras que reagem ao cursor: sem kerning, para não pular quando viram letras soltas */
+[data-peso] { font-kerning: none; }
+
+/* Passagens: 28 colunas de pixels com a cor da próxima seção */
+.passagem { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; max-width: none; height: calc(100vw / 28 * 7); pointer-events: none; }
+[data-com-passagem]:not(.hero) { padding-bottom: calc(100vw / 28 * 7 + clamp(20px, 4vw, 56px)); }
+
+[data-fundo]:has(> .passagem) + [data-fundo], #projetos > :first-child, .laboratorio, .contato { padding-top: clamp(84px, 7.5vw, 112px); }
+
+/* Topo: a cor se desfaz para baixo, sem cortar o fundo vivo, e o traço viaja até o link atual */
+@property --topo-fundo { syntax: '<color>'; inherits: true; initial-value: #5a2bf2; }
+.topo { background: linear-gradient(var(--topo-fundo) 74%, rgb(from var(--topo-fundo) r g b / 0)); transition: --topo-fundo 240ms ease, color 200ms ease; }
+.lousa-acoes { align-items: center; }
+.topo nav { position: relative; }
+.topo nav a[aria-current] { text-decoration-color: transparent; }
+.topo-marca { position: absolute; left: 0; top: 0; pointer-events: none; transition: transform var(--tabs-dur) var(--tabs-ease), width var(--tabs-dur) var(--tabs-ease); }
+.topo-marca::after { content: ''; position: absolute; inset: auto 0 8px; height: 2.5px; background: currentColor; }
+[data-sem-marca] > .topo-marca { opacity: 0; }
+
+/* MEIU: o marcador desliza entre as etapas e a tela flutua com a rolagem */
+.etapas { position: relative; }
+.etapas-marca { position: absolute; left: 0; top: 0; width: 4px; background: #17603b; transition: transform 320ms var(--tabs-ease), height 320ms var(--tabs-ease); }
+.js .etapas [aria-selected='true'] { border-color: #b4d6c1; }
+
+/* DevRoast */
+.fala.t-text-swap { display: flex; transition: transform var(--text-swap-dur) var(--text-swap-ease), filter var(--text-swap-dur) var(--text-swap-ease), opacity var(--text-swap-dur) var(--text-swap-ease); }
+.fala.is-enter-start { transition: none; }
+.trilho::after { content: none; }
+.t-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #f2f5f2; }
+.chave { --toggle-travel: 26px; --toggle-ov1: 2px; --toggle-track: 200ms; }
+
+/* Tarefas: a cena inclina inteira, com o celular um pouco à frente */
+.vitrine-cena { border-radius: 0; overflow: visible; padding-bottom: clamp(32px, 5vw, 80px); }
+.vitrine { padding-bottom: 0; }
+.vitrine-celular { transform: translateZ(60px); }
+
+/* Contato ocupa a tela toda, para o menu chegar até ele */
+.contato { display: flex; flex-direction: column; min-height: 100svh; }
+.contato .fim { margin-top: auto; padding-top: 72px; }
+
+/* Sobre */
+.sobre { margin-top: -1px; }
+.tecnologias { align-items: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .palavra { animation: acende linear both; animation-timeline: view(); animation-range: entry 60% cover 46%; }
+    .vitrine-celular { animation: sobe-celular linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+    .palco { animation: abre-palco linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .comparador { animation: abre-palco linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes acende { from { opacity: 0.28; } }
+@keyframes sobe-celular { from { transform: translate3d(0, 12%, 60px); } to { transform: translate3d(0, 0, 60px); } }
+@keyframes abre-palco { from { clip-path: inset(12% 9% 0 9% round 24px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fundo, .topo-marca, .etapas-marca { transition: none; }
+}
+
+@media (max-width: 480px) {
+  .topo nav { gap: 14px; font-size: 0.9rem; letter-spacing: -0.015em; }
+  .vitrine-cena { padding-bottom: 72px; }
+}
+@media (max-width: 350px) { .topo nav a[href='#sobre'] { display: none; } }
+
+@media (max-width: 700px) {
+  .passagem { height: calc(100vw / 28 * 9); }
+  [data-com-passagem]:not(.hero) { padding-bottom: calc(100vw / 28 * 9 + 28px); }
+}
