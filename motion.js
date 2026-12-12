@@ -53,7 +53,7 @@
       system.fromTo(path, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: 0, duration: motion.standard }, 0);
     });
     system.from('.system-map > span', { opacity: 0, stagger: .15, duration: motion.standard }, 0);
-    gsap.from('.skill-meter span', { scaleX: 0, duration: .9, stagger: .045, ease: motion.ease,
+    gsap.from('.skill-item', { opacity: 0, y: 14, duration: .6, stagger: .035, ease: motion.ease,
       scrollTrigger: { trigger: '.skills-grid', start: 'top 88%', once: true } });
     if (!desktop) gsap.from('.featured-card', { clipPath: 'inset(0 0 100% 0)', y: 35, duration: 1, stagger: .12, ease: motion.ease,
       scrollTrigger: { trigger: '.projects-viewport', start: 'top 91%', toggleActions: 'play none none reverse' } });

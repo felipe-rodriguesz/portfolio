@@ -232,6 +232,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible {
 }
 .hero-role em {
   font-style:normal;
+  white-space:nowrap;
   color:var(--accent);
 }
 .hero-copy>p {
@@ -508,31 +509,29 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible {
 .skill-detail {
   flex:1;
   min-width:0;
+  display:grid;
+  gap:3px;
 }
-.skill-meta {
-  display:flex;
-  justify-content:space-between;
+.skill-name {
+  font-size:13px;
+  color:var(--text);
+}
+.skill-use {
   font-size:11px;
-  margin-bottom:7px;
-}
-.skill-meta span:last-child {
+  line-height:1.4;
   color:var(--muted);
-  font:10px var(--mono);
 }
-.skill-meter {
-  height:3px;
-  background:#ffffff12;
-  overflow:hidden;
+.featured-image.image-art {
+  background:#0f1620;
 }
-.skill-meter span {
-  display:block;
-  width:var(--level);
-  height:100%;
-  background:linear-gradient(90deg,#6e7f97,var(--cyan));
-  transform-origin:left;
+.featured-image.image-art img {
+  padding:36px 0 6px;
+  object-fit:contain;
+  object-position:center;
 }
-.skill-item:hover .skill-meta {
-  color:var(--cyan);
+.projects-more {
+  margin:14px 0 0;
+  text-align:center;
 }
 /* Native, keyboard accessible project reel. */
 .final-sections {
@@ -994,13 +993,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible {
     gap:27px;
   }
   .skill-column {
+    grid-template-columns:1fr 1fr;
     gap:16px;
   }
-  .skill-meta {
-    font-size:13px;
-  }
-  .skill-meta span:last-child {
-    font-size:11px;
+  .skill-column::before {
+    grid-column:1/-1;
   }
   .system-map {
     gap:10px;
@@ -1194,6 +1191,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible {
 .projects-scroll-enabled .projects-viewport { scroll-snap-type:none; overflow-x:hidden; }
 .projects-scroll-enabled .featured-image { height:clamp(180px,27svh,290px); }
 .project-scroll-hint { margin:0 0 20px; color:var(--muted); font:9px var(--mono); letter-spacing:.12em; }
+@media(max-height:720px) { .projects-scroll-enabled .section-projects { padding:20px 0 10px; } .projects-scroll-enabled .project-scroll-hint { margin-bottom:12px; } }
 
 /* Small highlight on the featured technology icons; entrance stays on the li. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {

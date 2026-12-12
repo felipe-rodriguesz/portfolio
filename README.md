@@ -1,6 +1,6 @@
 # Felipe Rodrigues — Computer Engineering
 
-Portfólio pessoal com foco em desenvolvimento full stack, com projetos em Java, automação, compiladores e computação científica.
+Portfólio pessoal com foco em engenharia de software, inteligência artificial e desenvolvimento web fullstack.
 
 **Site:** https://felipe-rodriguesz.github.io/portfolio/
 
@@ -14,7 +14,7 @@ Portfólio pessoal com foco em desenvolvimento full stack, com projetos em Java,
 - `assets/vendor/`: dependências fixadas, servidas localmente; avisos de licença preservados.
 - `docs/design-audit.md`: auditoria e decisões de design/performance.
 
-HTML/CSS/JavaScript, sem etapa de build. Conteúdo disponível mesmo sem o sistema de motion. Reduced motion desativa as timelines. Scroll nativo; nenhuma cena WebGL ou loop gráfico permanente. Ícones de tecnologias e redes do [Devicon](https://github.com/devicons/devicon). Duas capas são screenshots reais e quatro são diagramas ilustrativos.
+HTML/CSS/JavaScript, sem etapa de build. Conteúdo disponível mesmo sem o sistema de motion. Reduced motion desativa as timelines. Scroll nativo; nenhuma cena WebGL ou loop gráfico permanente. Ícones de tecnologias e redes do [Devicon](https://github.com/devicons/devicon). Duas capas são screenshots reais e quatro são ilustrações.
 
 ## Executar
 
