@@ -10,6 +10,7 @@ import { carregarRede, ler } from '../leitura.js';
 import { criarMotor } from './motor.js';
 import { criarSom } from './som.js';
 import { melodia } from './melodia.js';
+import { faixa } from './faixa.js';
 
 const CATEGORIAS = {
   fundo: { legenda: 'Movimento', estilos: ['Ondas', 'Dobras', 'Malha'], faixas: ['Densidade', 'Distorção', 'Velocidade'], valores: [0.42, 0.35, 0.4], cor: 0 },
@@ -22,7 +23,7 @@ const CORES = [
   ['Verde', ['#0f3325', '#17803b', '#dcefe2']],
   ['Vermelho', ['#0c0d0c', '#b3261e', '#ffb0a8']],
   ['Limão', ['#14150d', '#6f8a14', '#dcff6e']],
-  ['Papel', ['#f3f0fd', '#b6a0f7', '#3a14bd']],
+  ['Lilás', ['#f3f0fd', '#b6a0f7', '#3a14bd']],
 ];
 
 export function laboratorio() {
@@ -280,8 +281,28 @@ function montar(secao) {
   palco.addEventListener('pointerleave', () => { forca = 0; pedir(); });
 
   const foto = new Image();
-  foto.onload = () => { motor?.definirFoto(foto); pedir(); };
+  const fotoPronta = new Promise((pronta) => {
+    foto.onload = () => { motor?.definirFoto(foto); pedir(); pronta(); };
+    foto.onerror = pronta;
+  });
   foto.src = $('.retrato img').src;
+
+  /* Uma versão escolhida na faixa abre no palco, com os controles já ajustados */
+  faixa($('[data-lab-versoes]', secao), {
+    motor,
+    fotoPronta,
+    cores: CORES,
+    estilos: Object.fromEntries(Object.entries(CATEGORIAS).map(([k, c]) => [k, c.estilos])),
+    aoEscolher: (v) => {
+      estado[v.categoria] = { estilo: v.estilo, cor: v.cor, valores: [...v.valores] };
+      t = v.t;
+      giro.splice(0, 2, ...v.giro);
+      const aba = abas.find((a) => a.value === v.categoria);
+      if (atual === v.categoria) { pintarControles(); pedir(); } else abrir(aba);
+      aba.focus({ preventScroll: true });
+      barra.scrollIntoView({ block: 'start' });
+    },
+  });
 
   secao.dataset.categoria = atual;
   leitura.textContent = descrever();

@@ -1,5 +1,5 @@
 import { $, $$, menosMovimento, trocarDeLugar, umaVez } from './util.js';
-import { inclinar, marcador, transformarTexto, trocarNumero, trocarTexto } from './transicoes.js';
+import { marcador, transformarTexto, trocarNumero, trocarTexto } from './transicoes.js';
 
 /* MEIU: abas verticais. Pelo teclado, a troca é imediata. */
 export function etapasMeiu() {
@@ -68,9 +68,16 @@ export function devRoast() {
   });
 }
 
-/* Gerenciador de tarefas: a vitrine inclina com o cursor. */
-export function inclinacao() {
-  $$('[data-inclina]').forEach((area) => inclinar(area));
+/* Gerenciador de tarefas: a tela cresce com a rolagem. Sem isso, a vitrine parada volta. */
+export function entradaNoSistema() {
+  const caixa = $('[data-entrada]');
+  if (menosMovimento.matches) return;
+  const tela = (seletor) => { const i = $(seletor); return { src: i.src, alt: i.alt }; };
+  umaVez(caixa, () => {
+    import('./entrada.jsx')
+      .then(({ montarEntrada }) => montarEntrada(caixa, { desktop: tela('.vitrine-desktop'), celular: tela('.vitrine-celular') }))
+      .catch(() => document.documentElement.classList.add('sem-entrada'));
+  }, { rootMargin: '1500px' });
 }
 
 /* Traz para a frente as tecnologias do projeto escolhido. */
@@ -104,6 +111,17 @@ export function textoQueAcende() {
   });
 }
 
+/* O logo em raios, no fim da página. Sem gráficos 3D, o espaço dele some. */
+export function logoEmRaios() {
+  const caixa = $('[data-raio]');
+  umaVez(caixa, () => {
+    const teste = document.createElement('canvas').getContext('webgl2');
+    if (!teste) { caixa.hidden = true; return; }
+    teste.getExtension('WEBGL_lose_context')?.loseContext();
+    import('./raio.jsx').then(({ montarRaio }) => montarRaio(caixa)).catch(() => { caixa.hidden = true; });
+  }, { rootMargin: '500px' });
+}
+
 /* Copiar e-mail, com a confirmação do próprio Felipe. */
 export function copiarEmail() {
   const botao = $('[data-copiar]');
@@ -118,6 +136,7 @@ export function copiarEmail() {
       aviso.textContent = 'E-mail copiado';
       transformarTexto(rotulo, 'E-mail copiado');
       joinha.setAttribute('data-visivel', '');
+      document.dispatchEvent(new Event('email-copiado'));
     } catch {
       transformarTexto(rotulo, 'Não copiou');
       aviso.textContent = 'Não foi possível copiar. Selecione o endereço e copie.';

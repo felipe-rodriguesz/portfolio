@@ -106,25 +106,3 @@ export function marcador(barra, marca, ativa, eixo = 'x') {
   document.fonts?.ready.then(() => mover(false));
   return mover;
 }
-
-/** Card tilt: o cartão inclina na direção do cursor. Só com mouse. */
-export function inclinar(area, maximo = 7) {
-  const cartao = area.querySelector('.t-tilt-card');
-  const voltar = () => {
-    area.classList.remove('is-hover');
-    cartao.classList.remove('is-tilting');
-    cartao.style.setProperty('--tilt-rx', '0deg');
-    cartao.style.setProperty('--tilt-ry', '0deg');
-  };
-  area.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse' || menosMovimento.matches) return;
-    const r = area.getBoundingClientRect();
-    const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    area.classList.add('is-hover');
-    cartao.classList.add('is-tilting');
-    cartao.style.setProperty('--tilt-ry', `${((px - 0.5) * maximo).toFixed(2)}deg`);
-    cartao.style.setProperty('--tilt-rx', `${((0.5 - py) * maximo).toFixed(2)}deg`);
-  });
-  area.addEventListener('pointerleave', voltar);
-}

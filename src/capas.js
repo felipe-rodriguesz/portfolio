@@ -195,7 +195,7 @@ export const CAPAS = {
         if (ate <= de) continue;
         c.fillStyle = '#dcff6e';
         c.beginPath();
-        const abre = (x) => 10 + ((x - x0) / (x1 - x0)) * 34;
+        const abre = (x) => 10 + ((x - x0) / (x1 - x0)) * 14;
         c.moveTo(de, y - abre(de)); c.lineTo(ate, y - abre(ate)); c.lineTo(ate, y + abre(ate)); c.lineTo(de, y + abre(de));
         c.fill();
       }

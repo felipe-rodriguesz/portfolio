@@ -1,7 +1,7 @@
 /* Fundos vivos, passagens e o que mudou nas seções por causa deles. */
 
 /* Sem JavaScript, o que depende dele some em vez de virar caixa vazia */
-html:not(.js) :is(.laboratorio, .galeria canvas, .lousa, .visao, [href='#laboratorio']) { display: none; }
+html:not(.js) :is(.laboratorio, .raio, .anel, .lousa, .visao, [href='#laboratorio']) { display: none; }
 
 /* Fundos: ficam sob o conteúdo e nunca capturam o cursor */
 [data-fundo] { position: relative; }
@@ -13,11 +13,20 @@ html:not(.js) :is(.laboratorio, .galeria canvas, .lousa, .visao, [href='#laborat
 .hero .fundo { z-index: -1; -webkit-mask-image: linear-gradient(100deg, #0003, #000 55%); mask-image: linear-gradient(100deg, #0003, #000 55%); }
 .meiu .fundo { inset: 0 0 auto; height: min(100%, 130svh); -webkit-mask-image: linear-gradient(#000 45%, #0000); mask-image: linear-gradient(#000 45%, #0000); }
 .devroast .fundo { inset: 0 0 auto; height: min(100%, 110svh); -webkit-mask-image: linear-gradient(75deg, #0004 20%, #000 75%), linear-gradient(#000 30%, #0000 95%); mask-image: linear-gradient(75deg, #0004 20%, #000 75%), linear-gradient(#000 30%, #0000 95%); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.tarefas .fundo { inset: 0 0 auto; height: min(100%, 110svh); -webkit-mask-image: linear-gradient(80deg, #0002 25%, #000 80%); mask-image: linear-gradient(80deg, #0002 25%, #000 80%); }
+.tarefas .fundo { inset: 0 0 auto; height: min(100%, 110svh); -webkit-mask-image: linear-gradient(80deg, #0002 25%, #000 80%), linear-gradient(#000 45%, #0000); -webkit-mask-composite: source-in; mask-image: linear-gradient(80deg, #0002 25%, #000 80%), linear-gradient(#000 45%, #0000); mask-composite: intersect; }
 .contato .fundo { -webkit-mask-image: linear-gradient(#0000, #000 45%); mask-image: linear-gradient(#0000, #000 45%); }
 
 /* Letras que reagem ao cursor: sem kerning, para não pular quando viram letras soltas */
-[data-peso] { font-kerning: none; }
+[data-peso], [data-tecnico] { font-kerning: none; }
+
+/* Títulos técnicos: o texto fica invisível e mede o lugar das letras desenhadas.
+   A fonte larga é o mesmo arquivo com a largura travada, porque o canvas não aceita 118%. */
+@font-face { font-family: 'Archivo Larga'; src: url(/assets/fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 118%; font-display: block; }
+.tecnico-texto { visibility: hidden; }
+.tecnico-texto > i { display: inline-block; width: 0; height: 0; }
+.tecnico-area { letter-spacing: 0; position: absolute; inset: -72px calc(var(--margem) * -1) -64px; }
+.laboratorio > [data-tecnico] { position: relative; z-index: 1; }
+.laboratorio > [data-tecnico] ~ * { position: relative; z-index: 2; }
 
 /* Passagens: 28 colunas de pixels com a cor da próxima seção */
 .passagem { position: absolute; z-index: 5; left: 0; bottom: -1px; width: 100%; max-width: none; height: calc(100vw / 28 * 7); pointer-events: none; }
@@ -47,14 +56,37 @@ html:not(.js) :is(.laboratorio, .galeria canvas, .lousa, .visao, [href='#laborat
 .t-toggle-thumb { position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #f2f5f2; }
 .chave { --toggle-travel: 26px; --toggle-ov1: 2px; --toggle-track: 200ms; }
 
-/* Tarefas: a cena inclina inteira, com o celular um pouco à frente */
+/* Tarefas: a tela do sistema cresce com a rolagem, presa logo abaixo do topo.
+   A altura já nasce reservada, para a página não pular quando o efeito chega. */
+.entrada { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.sem-entrada) .entrada { display: block; height: calc((100vh - var(--topo)) * 2.7); margin: 0 calc(var(--margem) * -1); }
+  .js:not(.sem-entrada) .vitrine { display: none; }
+}
+.entrada .scroll-expand__stage { top: var(--topo); height: calc(100vh - var(--topo)); }
+.entrada .scroll-expand__media { object-position: 50% 0; }
+.entrada-celular { position: absolute; right: clamp(24px, 7vw, 120px); bottom: 5%; width: auto; height: 84%; border-radius: clamp(18px, 2.4vw, 34px); box-shadow: 0 0 0 clamp(6px, 0.7vw, 10px) #14150d; transform: translateY(calc((1 - var(--pausa, 0)) * 118%)); will-change: transform; }
+
 .vitrine-cena { border-radius: 0; overflow: visible; padding-bottom: clamp(32px, 5vw, 80px); }
 .vitrine { padding-bottom: 0; }
-.vitrine-celular { transform: translateZ(60px); }
 
 /* Contato ocupa a tela toda, para o menu chegar até ele */
 .contato { display: flex; flex-direction: column; min-height: 100svh; }
 .contato .fim { margin-top: auto; padding-top: 72px; }
+
+/* O FR em raios: ao lado dos links em telas largas, abaixo deles no celular */
+.raio { height: min(80vw, 380px); margin: 12px calc(var(--margem) * -1) 0; }
+.raio[hidden] { display: none; }
+/* O brilho se desfaz antes da borda, sem linha de corte */
+.raio .electric-logo { --some: #0000, #000 11%, #000 89%, #0000; -webkit-mask-image: linear-gradient(90deg, var(--some)), linear-gradient(var(--some)); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, var(--some)), linear-gradient(var(--some)); mask-composite: intersect; }
+.raio + .fim { padding-top: 20px; }
+@media (min-width: 901px) {
+  .contato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42vw); grid-template-rows: repeat(3, auto) 1fr auto; column-gap: 24px; }
+  .contato > h2, .contato > .fim { grid-column: 1 / -1; }
+  .contato > :is(p:not(.fim), .email, .canais) { grid-column: 1; }
+  .contato > .raio { grid-column: 2; grid-row: 2 / 5; align-self: stretch; height: auto; min-height: 420px; margin: 0 calc(var(--margem) * -0.6) 0 0; }
+  .contato > .fim { margin-top: 0; }
+}
 
 /* Sobre */
 .sobre { margin-top: -1px; }
@@ -63,13 +95,11 @@ html:not(.js) :is(.laboratorio, .galeria canvas, .lousa, .visao, [href='#laborat
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .palavra { animation: acende linear both; animation-timeline: view(); animation-range: entry 60% cover 46%; }
-    .vitrine-celular { animation: sobe-celular linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
     .palco { animation: abre-palco linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .comparador { animation: abre-palco linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
 @keyframes acende { from { opacity: 0.28; } }
-@keyframes sobe-celular { from { transform: translate3d(0, 12%, 60px); } to { transform: translate3d(0, 0, 60px); } }
 @keyframes abre-palco { from { clip-path: inset(12% 9% 0 9% round 24px); } to { clip-path: inset(0 0 0 0 round 18px); } }
 
 @media (prefers-reduced-motion: reduce) {

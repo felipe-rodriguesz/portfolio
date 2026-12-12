@@ -42,3 +42,15 @@
   .lab-mesa { grid-template-columns: minmax(0, 1fr); }
   .lab-palco { min-height: 0; height: min(100vw, 560px); }
 }
+
+/* Faixa de versões: vai de ponta a ponta da tela */
+.laboratorio > .t-tabs { scroll-margin-top: calc(var(--topo) + 20px); }
+.lab-versoes { margin-top: clamp(56px, 7vw, 104px); }
+.lab-versoes[hidden] { display: none; }
+.lab-versoes h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); font-weight: 780; font-stretch: 115%; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.lab-versoes h3 + p { max-width: 34em; margin-top: 12px; color: #d9d0fb; }
+.lab-faixa { height: clamp(430px, 44vw, 680px); margin: 0 calc(var(--margem) * -1); }
+.lab-faixa .flex-carousel:focus-visible { box-shadow: inset 0 0 0 3px var(--sinal); }
+.lab-faixa .flex-carousel__title { font-size: clamp(1.25rem, 1rem + 0.7vw, 1.75rem); font-weight: 720; font-stretch: 112%; line-height: 1.2; }
+.lab-faixa .flex-carousel__subtitle { font-size: 1.0625rem; font-weight: 420; font-stretch: 100%; color: var(--lilas); opacity: 1; }
+.lab-faixa .flex-carousel__count { display: none; }

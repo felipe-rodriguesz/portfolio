@@ -6,7 +6,7 @@
 import { Component, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import VariableProximity from './vendor/react-bits/VariableProximity.jsx';
-import { $$, aoVer, umaVez } from './util.js';
+import { $$, aoVer, menosMovimento, umaVez } from './util.js';
 
 const celular = matchMedia('(max-width: 700px)');
 
@@ -45,8 +45,8 @@ const FUNDOS = {
   ondas: {
     baixar: () => import('./vendor/react-bits/GradientWaves.jsx'),
     ajustes: () => ({
-      horizonColor: '#5a2bf2', waveColor: '#3a14bd', crestColor: '#b6a0f7', backgroundColor: '#5a2bf2',
-      speed: 0.3, amplitude: 2.8, tilt: 66, grain: 0.08, brightness: 1, quality: celular.matches ? 'low' : 'medium', dpr: 1.25,
+      horizonColor: '#5a2bf2', waveColor: '#3a14bd', crestColor: '#7f5ff6', backgroundColor: '#5a2bf2',
+      speed: 0.25, amplitude: 2.2, tilt: 66, grain: 0.08, brightness: 1, quality: celular.matches ? 'low' : 'medium', dpr: 1.25,
     }),
   },
 };
@@ -65,6 +65,7 @@ function Fundo({ Efeito, ajustes, fixos }) {
   const [roast, setRoast] = useState(roastLigado);
   useEffect(() => {
     const ouvir = (e) => setRoast(e.detail);
+    setRoast(roastLigado); // pode ter mudado entre o desenho e este momento
     document.addEventListener('roast', ouvir);
     return () => document.removeEventListener('roast', ouvir);
   }, []);
@@ -76,7 +77,7 @@ function montarFundo(caixa) {
   let raiz = null;
   let perto = false;
   let estreia = true; // a animação de entrada só acontece na primeira vez
-  // Longe da tela o fundo é desmontado: assim a página nunca passa de 4 contextos WebGL, contando o laboratório.
+  // Longe da tela o fundo é desmontado, para a placa de vídeo cuidar só do que aparece.
   aoVer(caixa, async (visivel) => {
     perto = visivel;
     if (!visivel) {
@@ -117,6 +118,12 @@ function montarLetras(el) {
 
 export function ilhas() {
   $$('[data-fundo-vivo]').forEach(montarFundo);
+  // Com movimento reduzido, os títulos técnicos ficam como texto comum.
+  if (!menosMovimento.matches) {
+    $$('[data-tecnico]').forEach((el) => umaVez(el, () => {
+      import('./tecnico.jsx').then((m) => m.montarTitulo(el)).catch(() => {});
+    }, { rootMargin: '600px' }));
+  }
   // Sem mouse não há cursor para reagir: o texto simples do HTML basta.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.fonts.ready.then(() => $$('[data-peso]').forEach((el) => umaVez(el, () => montarLetras(el), { rootMargin: '300px' })));

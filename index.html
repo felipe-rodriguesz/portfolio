@@ -112,7 +112,7 @@
 
       <section class="projeto devroast" data-fundo="devroast" aria-labelledby="devroast-titulo">
         <div class="fundo" data-fundo-vivo="terminal" aria-hidden="true"></div>
-        <h2 id="devroast-titulo" data-peso="800 118 260">DevRoast</h2>
+        <h2 id="devroast-titulo" data-tecnico="devroast">DevRoast</h2>
         <p class="resumo">Você cola um código e a IA devolve nota, problemas e uma versão corrigida. No modo roast, sem nenhuma delicadeza. Os piores vão para o ranking.</p>
         <div class="comparador" data-comparador>
           <pre class="codigo codigo-depois" role="group" aria-label="Código corrigido"><code>app.get('/tasks', async (req, res) =&gt; {
@@ -147,7 +147,8 @@
         <div class="fundo" data-fundo-vivo="pontos" aria-hidden="true"></div>
         <h2 id="tarefas-titulo" data-peso="800 118 260">Gerenciador de tarefas</h2>
         <p class="resumo">O caminho completo de uma aplicação web: tela, API, banco de dados e testes. Cada pessoa tem sua conta e só enxerga as próprias tarefas.</p>
-        <div class="vitrine t-tilt" data-inclina><div class="vitrine-cena t-tilt-card">
+        <div class="entrada" data-entrada></div>
+        <div class="vitrine"><div class="vitrine-cena">
           <img class="vitrine-desktop" src="/assets/projetos/tarefas-desktop.webp" alt="Painel com formulário de nova tarefa e três tarefas em cartões" width="1440" height="900" loading="lazy">
           <img class="vitrine-celular" src="/assets/projetos/tarefas-celular.webp?v=2" alt="O mesmo painel no celular" width="640" height="1385" loading="lazy">
         </div></div>
@@ -168,15 +169,16 @@
           <button class="t-tab" type="button" aria-pressed="false" value="fisica">Física e hardware</button>
         </div>
         <p class="so-leitor" role="status" data-contagem></p>
+        <div class="anel" data-anel></div>
         <ul class="galeria" data-galeria>
-          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer"><canvas data-capa="orcamento" width="480" height="360" aria-hidden="true"></canvas><strong>InvestPlan</strong><span>Planejador de orçamento com Facade e Strategy, feito em grupo</span><span>Python</span></a></li>
-          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer"><canvas data-capa="precos" width="480" height="360" aria-hidden="true"></canvas><strong>Monitor de preços</strong><span>Bot do Telegram que consulta na hora um produto da Amazon Brasil</span><span>Python, Playwright</span></a></li>
-          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/nodejs-tasks-api" target="_blank" rel="noopener noreferrer"><canvas data-capa="api" width="480" height="360" aria-hidden="true"></canvas><strong>Tasks API</strong><span>API REST sem framework nem dependências</span><span>Node.js</span></a></li>
-          <li data-categoria="aplicacoes"><a href="https://github.com/felipe-rodriguesz/SistemaPagamentos" target="_blank" rel="noopener noreferrer"><canvas data-capa="reservas" width="480" height="360" aria-hidden="true"></canvas><strong>Sistema<wbr>Pagamentos</strong><span>Aluguéis e reservas com regras testadas, em dupla</span><span>Java, JUnit</span></a></li>
-          <li data-categoria="sistemas"><a href="https://github.com/felipe-rodriguesz/CompiladorGYH-ANTLR" target="_blank" rel="noopener noreferrer"><canvas data-capa="compilador" width="480" height="360" aria-hidden="true"></canvas><strong>Compilador GYH</strong><span>Traduz uma linguagem da disciplina para C, em dupla</span><span>Java, ANTLR</span></a></li>
-          <li data-categoria="sistemas"><a href="https://github.com/felipe-rodriguesz/Simulador-Mips" target="_blank" rel="noopener noreferrer"><canvas data-capa="registradores" width="480" height="360" aria-hidden="true"></canvas><strong>Simulador MIPS</strong><span>Registradores e memória a cada instrução</span><span>Python, GTK 3</span></a></li>
-          <li data-categoria="fisica"><a href="https://github.com/felipe-rodriguesz/Projeto-ComunicacaoDeDados" target="_blank" rel="noopener noreferrer"><canvas data-capa="luz" width="480" height="360" aria-hidden="true"></canvas><strong>Comunicação óptica</strong><span>Dois Arduinos trocando dados por luz, em grupo</span><span>C++, Arduino</span></a></li>
-          <li data-categoria="fisica"><a href="https://github.com/felipe-rodriguesz/microprocessador_2D" target="_blank" rel="noopener noreferrer"><canvas data-capa="calor" width="480" height="360" aria-hidden="true"></canvas><strong>Simulação térmica 2D</strong><span>Transferência de calor em um chip</span><span>Fortran, MATLAB</span></a></li>
+          <li data-categoria="aplicacoes" data-capa="orcamento"><a href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer"><strong>InvestPlan</strong><span>Planejador de orçamento com Facade e Strategy, feito em grupo</span><span>Python</span></a></li>
+          <li data-categoria="aplicacoes" data-capa="precos"><a href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer"><strong>Monitor de preços</strong><span>Bot do Telegram que consulta na hora um produto da Amazon Brasil</span><span>Python, Playwright</span></a></li>
+          <li data-categoria="aplicacoes" data-capa="api"><a href="https://github.com/felipe-rodriguesz/nodejs-tasks-api" target="_blank" rel="noopener noreferrer"><strong>Tasks API</strong><span>API REST sem framework nem dependências</span><span>Node.js</span></a></li>
+          <li data-categoria="aplicacoes" data-capa="reservas"><a href="https://github.com/felipe-rodriguesz/SistemaPagamentos" target="_blank" rel="noopener noreferrer"><strong>Sistema<wbr>Pagamentos</strong><span>Aluguéis e reservas com regras testadas, em dupla</span><span>Java, JUnit</span></a></li>
+          <li data-categoria="sistemas" data-capa="compilador"><a href="https://github.com/felipe-rodriguesz/CompiladorGYH-ANTLR" target="_blank" rel="noopener noreferrer"><strong>Compilador GYH</strong><span>Traduz uma linguagem da disciplina para C, em dupla</span><span>Java, ANTLR</span></a></li>
+          <li data-categoria="sistemas" data-capa="registradores"><a href="https://github.com/felipe-rodriguesz/Simulador-Mips" target="_blank" rel="noopener noreferrer"><strong>Simulador MIPS</strong><span>Registradores e memória a cada instrução</span><span>Python, GTK 3</span></a></li>
+          <li data-categoria="fisica" data-capa="luz"><a href="https://github.com/felipe-rodriguesz/Projeto-ComunicacaoDeDados" target="_blank" rel="noopener noreferrer"><strong>Comunicação óptica</strong><span>Dois Arduinos trocando dados por luz, em grupo</span><span>C++, Arduino</span></a></li>
+          <li data-categoria="fisica" data-capa="calor"><a href="https://github.com/felipe-rodriguesz/microprocessador_2D" target="_blank" rel="noopener noreferrer"><strong>Simulação térmica 2D</strong><span>Transferência de calor em um chip</span><span>Fortran, MATLAB</span></a></li>
         </ul>
       </section>
     </div>
@@ -216,7 +218,7 @@
     </section>
 
     <section class="laboratorio" id="laboratorio" data-fundo="tinta" aria-labelledby="laboratorio-titulo">
-      <h2 id="laboratorio-titulo" data-peso="800 118 260">Laboratório</h2>
+      <h2 id="laboratorio-titulo" data-tecnico="laboratorio">Laboratório</h2>
       <p class="resumo">O número que você desenhou é a matéria-prima. Escolha no que ele se transforma e mexa nos controles.</p>
       <div class="t-tabs" role="tablist" aria-label="Categorias do laboratório" data-lab-categorias>
         <span class="t-tabs-pill" aria-hidden="true"></span>
@@ -247,6 +249,11 @@
           </div>
         </div>
       </div>
+      <div class="lab-versoes" data-lab-versoes>
+        <h3>Doze versões do seu número</h3>
+        <p>Arraste a faixa e escolha a imagem do centro para abrir nos controles.</p>
+        <div class="lab-faixa" data-lab-faixa></div>
+      </div>
     </section>
 
     <section class="contato" id="contato" data-fundo="violeta" aria-labelledby="contato-titulo">
@@ -264,6 +271,7 @@
         <li><a class="link" href="https://github.com/felipe-rodriguesz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a class="link" href="tel:+5574991138602">+55 (74) 99113-8602</a></li>
       </ul>
+      <div class="raio" data-raio aria-hidden="true"></div>
       <p class="fim"><span>© 2026 Felipe Rodrigues</span><a class="link" href="#inicio">Voltar ao topo</a></p>
     </section>
   </main>

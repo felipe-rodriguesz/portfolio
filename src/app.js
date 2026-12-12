@@ -1,6 +1,6 @@
 import { topoPorSecao } from './topo.js';
 import { redeNeural } from './rede.js';
-import { copiarEmail, devRoast, etapasMeiu, inclinacao, tecnologias, textoQueAcende } from './secoes.js';
+import { copiarEmail, devRoast, etapasMeiu, entradaNoSistema, logoEmRaios, tecnologias, textoQueAcende } from './secoes.js';
 import { galeria } from './galeria.js';
 import { passagens } from './passagens.js';
 import { laboratorio } from './laboratorio/index.js';
@@ -9,11 +9,12 @@ topoPorSecao();
 redeNeural();
 etapasMeiu();
 devRoast();
-inclinacao();
+entradaNoSistema();
 tecnologias();
 galeria();
 textoQueAcende();
 copiarEmail();
+logoEmRaios();
 passagens();
 laboratorio();
 

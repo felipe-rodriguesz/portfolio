@@ -95,34 +95,58 @@ export function criarMotor(tela) {
   tela.addEventListener('webglcontextrestored', preparar);
 
   const notas = new Float32Array(MAX_NOTAS * 4);
+  function pintar({ modo, estilo, cores, valores, t, giro, cursor, notas: lista }, w, h) {
+    if (gl.isContextLost()) return false;
+    const p = obter(modo);
+    if (!p) return false;
+    if (p.falhou) return true;
+    const { u } = p;
+    gl.useProgram(p.prog);
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(u.uTela, w, h);
+    gl.uniform1f(u.uT, t);
+    gl.uniform1i(u.uEstilo, estilo);
+    gl.uniform3fv(u.uFundo, rgb(cores[0]));
+    gl.uniform3fv(u.uMeio, rgb(cores[1]));
+    gl.uniform3fv(u.uLuz, rgb(cores[2]));
+    gl.uniform3fv(u.uA, valores);
+    gl.uniform2fv(u.uGiro, giro);
+    gl.uniform3fv(u.uCursor, cursor);
+    notas.fill(9); // idade 9: nota que já sumiu
+    lista.slice(-MAX_NOTAS).forEach((n, i) => notas.set(n, i * 4));
+    gl.uniform4fv(u.uNotas, notas);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    adiantar();
+    return true;
+  }
   return {
     lado: LADO,
     definirCampo(novo) { campo = novo; enviarCampo(); },
     definirFoto(img) { foto = img; enviarFoto(); },
     /** Devolve false enquanto o programa da categoria ainda não está pronto. */
-    desenhar({ modo, estilo, cores, valores, t, giro, cursor, notas: lista }) {
-      if (gl.isContextLost()) return false;
-      const p = obter(modo);
-      if (!p) return false;
-      if (p.falhou) return true;
-      const { u } = p;
-      gl.useProgram(p.prog);
-      gl.viewport(0, 0, tela.width, tela.height);
-      gl.uniform2f(u.uTela, tela.width, tela.height);
-      gl.uniform1f(u.uT, t);
-      gl.uniform1i(u.uEstilo, estilo);
-      gl.uniform3fv(u.uFundo, rgb(cores[0]));
-      gl.uniform3fv(u.uMeio, rgb(cores[1]));
-      gl.uniform3fv(u.uLuz, rgb(cores[2]));
-      gl.uniform3fv(u.uA, valores);
-      gl.uniform2fv(u.uGiro, giro);
-      gl.uniform3fv(u.uCursor, cursor);
-      notas.fill(9); // idade 9: nota que já sumiu
-      lista.slice(-MAX_NOTAS).forEach((n, i) => notas.set(n, i * 4));
-      gl.uniform4fv(u.uNotas, notas);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      adiantar();
-      return true;
+    desenhar(quadro) {
+      return pintar(quadro, tela.width, tela.height);
+    },
+    /** Desenha fora da tela e devolve um canvas com a imagem, ou null se o programa não está pronto. */
+    fotografar(quadro, w, h) {
+      if (gl.isContextLost() || !obter(quadro.modo)) return null;
+      const alvo = textura(2);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      const moldura = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, moldura);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, alvo, 0);
+      pintar(quadro, w, h);
+      const dados = new Uint8ClampedArray(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(dados.buffer));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.deleteFramebuffer(moldura);
+      gl.deleteTexture(alvo);
+      // O WebGL guarda as linhas de baixo para cima.
+      const imagem = new ImageData(w, h);
+      for (let y = 0; y < h; y++) imagem.data.set(dados.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4);
+      const copia = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      copia.getContext('2d').putImageData(imagem, 0, 0);
+      return copia;
     },
   };
 }

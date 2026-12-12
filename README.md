@@ -17,18 +17,21 @@ A passagem de um mundo para o outro é feita em 28 colunas de pixels, a mesma gr
 - `index.html`: conteúdo e semântica. Tudo pode ser lido sem JavaScript.
 - `src/app.js`: ponto de entrada. `src/secoes.js`, `src/rede.js` e `src/topo.js` cuidam das seções.
 - `src/leopanet.js`: a rede em JavaScript puro (convolução, pooling e camadas densas).
-- `src/ilhas.jsx`: fundos animados e letras que reagem ao cursor, as únicas partes em React.
+- `src/ilhas.jsx`: fundos animados e letras que reagem ao cursor, em React.
+- `src/entrada.jsx`: a tela do gerenciador de tarefas que cresce com a rolagem.
+- `src/tecnico.jsx`: títulos "Laboratório" e "DevRoast" com letras editáveis.
+- `src/raio.jsx` e `src/figuras/`: o logo em raios da seção de contato.
 - `src/passagens.js`: transição de pixels entre as seções.
-- `src/galeria.js` e `src/capas.js`: galeria por categoria, com uma miniatura em código para cada projeto.
-- `src/laboratorio/`: motor WebGL, som e controles do laboratório.
+- `src/galeria.js`, `src/anel.jsx` e `src/capas.js`: anel de projetos, filtro por categoria e uma miniatura em código para cada projeto.
+- `src/laboratorio/`: motor WebGL, som, controles e faixa de versões do laboratório.
 - `src/estilo/`: cores, tipografia, transições e movimento.
 - `public/assets/`: imagens, fonte, ícones e os pesos da rede em int8 (`rede/leopanet.bin`, 62 KB).
 - `docs/`: decisões de design e de movimento.
 
 ## Créditos
 
-- Fundos e letras reativas: [React Bits](https://reactbits.dev), de David Haz, licença MIT com Commons Clause (`src/vendor/react-bits/LICENSE.md`).
-- Abas, números, interruptor, inclinação e trocas de texto: [Transitions.dev](https://transitions.dev), de Jakub Antalik.
+- Fundos, letras reativas, anel de projetos, faixa do laboratório, logo em raios, títulos técnicos e entrada no gerenciador: [React Bits](https://reactbits.dev), de David Haz, licença MIT com Commons Clause (`src/vendor/react-bits/LICENSE.md`).
+- Abas, números, interruptor e trocas de texto: [Transitions.dev](https://transitions.dev), de Jakub Antalik.
 - Fonte [Archivo](https://github.com/Omnibus-Type/Archivo), licença OFL, servida localmente. Ícones do [Devicon](https://github.com/devicons/devicon).
 - O laboratório, as passagens e as capas são código próprio. As telas do MEIU são do sistema real, com dados fictícios.
 
