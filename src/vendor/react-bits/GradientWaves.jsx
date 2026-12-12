@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { aoCompilar } from '../../compilacao.js';
 import './GradientWaves.css';
 
 const ROOT = 'gradient-waves-container';
@@ -200,11 +201,6 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
   return shader;
 };
 
@@ -269,7 +265,8 @@ export default function GradientWaves({
   paused = false,
   dpr = 2,
   className = '',
-  style
+  style,
+  onReady
 }) {
   const containerRef = useRef(null);
   const horizon = useMemo(() => parseColor(horizonColor, [0.32, 0.15, 1]) ?? [0.32, 0.15, 1], [horizonColor]);
@@ -311,6 +308,7 @@ export default function GradientWaves({
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
   const wakeRef = useRef(null);
+  const [engine, setEngine] = useState(null);
 
   useEffect(() => {
     wakeRef.current?.();
@@ -347,11 +345,22 @@ export default function GradientWaves({
     gl.linkProgram(program);
     gl.deleteShader(vertex);
     gl.deleteShader(fragment);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program);
+    // Adaptado para este site: o resultado só é lido depois da compilação em segundo plano.
+    const cancel = aoCompilar(gl, [program], () => {
+      if (gl.getProgramParameter(program, gl.LINK_STATUS)) setEngine({ gl, canvas, program });
+    });
+    return () => {
+      cancel();
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
       canvas.remove();
-      return undefined;
-    }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!engine) return undefined;
+    const container = containerRef.current;
+    const { gl, canvas, program } = engine;
+    onReady?.();
     const names = [
       'uResolution',
       'uTime',
@@ -624,10 +633,8 @@ export default function GradientWaves({
       gl.deleteProgram(program);
       gl.deleteBuffer(buffer);
       gl.deleteVertexArray(vao);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      canvas.remove();
     };
-  }, []);
+  }, [engine]);
 
   return <div ref={containerRef} className={[ROOT, className].filter(Boolean).join(' ')} style={style} />;
 }

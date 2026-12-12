@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
+import { aoCompilar } from '../../compilacao.js';
 import './GhostFibers.css';
 
 const MAX_RENDER_DIM = 2400;
@@ -465,9 +466,7 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
+  return shader;
 };
 
 const link = (gl, vertexSource, fragmentSource, names) => {
@@ -480,13 +479,14 @@ const link = (gl, vertexSource, fragmentSource, names) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = {};
-  for (const name of names) uniforms[name] = gl.getUniformLocation(program, name);
-  return { program, uniforms };
+  return { program, names, uniforms: {} };
+};
+
+// Adaptado para este site: o resultado só é lido depois da compilação em segundo plano.
+const resolve = (gl, item) => {
+  if (!gl.getProgramParameter(item.program, gl.LINK_STATUS)) return false;
+  for (const name of item.names) item.uniforms[name] = gl.getUniformLocation(item.program, name);
+  return true;
 };
 
 const frustum = (fov, aspect, near, far) => {
@@ -572,11 +572,13 @@ const GhostFibers = ({
   lightMode = false,
   paused = false,
   dpr,
+  onReady,
   ...rest
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
+  const [engine, setEngine] = useState(null);
   const settings = {
     glowColor: String(glowColor),
     lineColor: lineColor ? String(lineColor) : '',
@@ -631,14 +633,27 @@ const GhostFibers = ({
     });
     if (!container || !canvas || !gl) return undefined;
 
-    const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
     const dots = link(gl, DOT_VERTEX, DOT_FRAGMENT, DOT_UNIFORMS);
     const dust = link(gl, DUST_VERTEX, DOT_FRAGMENT, DUST_UNIFORMS);
     const bright = link(gl, FULLSCREEN, BRIGHT_FRAGMENT, PASS_UNIFORMS);
     const down = link(gl, FULLSCREEN, DOWN_FRAGMENT, PASS_UNIFORMS);
     const up = link(gl, FULLSCREEN, UP_FRAGMENT, PASS_UNIFORMS);
     const composite = link(gl, FULLSCREEN, COMPOSITE_FRAGMENT, COMPOSITE_UNIFORMS);
-    if (!dots || !dust || !bright || !down || !up || !composite) return undefined;
+    const programs = [dots, dust, bright, down, up, composite];
+    if (!programs.every(Boolean)) return undefined;
+    return aoCompilar(gl, programs.map(item => item.program), () => {
+      if (programs.every(item => resolve(gl, item))) setEngine({ gl, programs });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!engine) return undefined;
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    const { gl, programs } = engine;
+    const [dots, dust, bright, down, up, composite] = programs;
+    const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
+    onReady?.();
 
     const format = floatTargets ? gl.RGBA16F : gl.RGBA8;
     const makeTarget = () => ({ texture: null, framebuffer: gl.createFramebuffer(), width: 0, height: 0 });
@@ -759,8 +774,10 @@ const GhostFibers = ({
       return best;
     };
 
+    let sizedDpr = 0;
     const resize = () => {
       const s = settingsRef.current;
+      sizedDpr = s.dpr;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
       const baseDpr = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
@@ -940,6 +957,7 @@ const GhostFibers = ({
       raf = 0;
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
+      if (s.dpr !== sizedDpr) resize();
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);
       last = now;
@@ -1072,9 +1090,9 @@ const GhostFibers = ({
         if (target.texture) gl.deleteTexture(target.texture);
         gl.deleteFramebuffer(target.framebuffer);
       });
-      [dots, dust, bright, down, up, composite].forEach(entry => gl.deleteProgram(entry.program));
+      programs.forEach(entry => gl.deleteProgram(entry.program));
     };
-  }, []);
+  }, [engine]);
 
   useEffect(() => {
     wakeRef.current?.();

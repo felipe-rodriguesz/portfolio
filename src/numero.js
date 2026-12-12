@@ -46,28 +46,32 @@ export function normalizar(tracos, ocupa = 0.62) {
 /** Distância de cada ponto do quadro até a borda do traço: negativa dentro, positiva fora. */
 export function campoDeDistancia(tracos, lado, raio = 0.058) {
   const campo = new Float32Array(lado * lado).fill(1);
-  const segmentos = [];
+  const segmentos = []; // achatados, cinco números por segmento: é o laço mais pesado do laboratório
   for (const traco of tracos) {
     let [ax, ay] = traco[0];
-    if (traco.length === 1) segmentos.push([ax, ay, 0, 0, 0]);
+    if (traco.length === 1) segmentos.push(ax, ay, 0, 0, 0);
     for (let i = 1; i < traco.length; i++) {
       const [bx, by] = traco[i];
       const [dx, dy] = [bx - ax, by - ay];
       // Pontos quase iguais não mudam a forma e só custam tempo.
       if (dx * dx + dy * dy < 1e-5 && i < traco.length - 1) continue;
-      segmentos.push([ax, ay, dx, dy, dx * dx + dy * dy]);
+      segmentos.push(ax, ay, dx, dy, dx * dx + dy * dy);
       [ax, ay] = [bx, by];
     }
   }
   if (!segmentos.length) return campo;
+  const s = Float64Array.from(segmentos);
   for (let j = 0; j < lado; j++) {
     for (let i = 0; i < lado; i++) {
       const x = (i + 0.5) / lado;
       const y = (j + 0.5) / lado;
       let menor = Infinity;
-      for (const [ax, ay, dx, dy, q] of segmentos) {
-        const px = x - ax;
-        const py = y - ay;
+      for (let n = 0; n < s.length; n += 5) {
+        const px = x - s[n];
+        const py = y - s[n + 1];
+        const dx = s[n + 2];
+        const dy = s[n + 3];
+        const q = s[n + 4];
         const t = q ? Math.min(1, Math.max(0, (px * dx + py * dy) / q)) : 0;
         const ex = px - dx * t;
         const ey = py - dy * t;

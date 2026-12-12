@@ -117,12 +117,15 @@ const ScrollExpand = ({
     let target = 0;
     let stageH = 0;
     let running = false;
+    let pin = 0;
+    let near = true;
 
     const measure = () => {
       const c = propsRef.current;
       stageH = c.useWindowScroll ? stage.offsetHeight : root.clientHeight;
       if (stageH <= 0) return;
       if (!c.useWindowScroll) stage.style.height = `${stageH}px`;
+      pin = parseFloat(getComputedStyle(stage).top) || 0;
       track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
 
       const w = root.clientWidth || stageH;
@@ -135,7 +138,6 @@ const ScrollExpand = ({
       const span = stageH * Math.max(0.01, c.scrollDistance);
       if (c.useWindowScroll) {
         const top = track.getBoundingClientRect().top;
-        const pin = parseFloat(getComputedStyle(stage).top) || 0;
         return clamp((pin - top) / span, 0, 1 + Math.max(0, c.holdDistance) / Math.max(0.01, c.scrollDistance));
       }
       return clamp(root.scrollTop / span, 0, 1);
@@ -160,6 +162,7 @@ const ScrollExpand = ({
     };
 
     const onScroll = () => {
+      if (!near) return; // longe da tela, medir a posição a cada rolagem só custa tempo
       target = readProgress();
       if (propsRef.current.smoothing <= 0 || reduceMotion) {
         current = target;
@@ -186,8 +189,18 @@ const ScrollExpand = ({
     window.addEventListener('resize', onResize);
     const ro = new ResizeObserver(onResize);
     ro.observe(root);
+    const io = new IntersectionObserver(
+      entries => {
+        near = true;
+        onScroll(); // na saída, fixa o começo ou o fim
+        near = entries[entries.length - 1].isIntersecting;
+      },
+      { root: useWindowScroll ? null : root, rootMargin: '50%' }
+    );
+    io.observe(track);
 
     return () => {
+      io.disconnect();
       if (raf) cancelAnimationFrame(raf);
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);

@@ -4,8 +4,9 @@
 // e traz os textos para leitores de tela em português.
 
 import { useEffect, useRef, useState } from 'react';
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'ogl';
+import { Renderer, Mesh, Triangle, Plane, Texture, RenderTarget } from 'ogl';
 
+import { ProgramaEmEspera } from '../../programa.js';
 import './FlexCarousel.css';
 
 const photo = id => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
@@ -360,7 +361,7 @@ const FlexCarousel = ({
     canvas.setAttribute('aria-hidden', 'true');
     container.prepend(canvas);
 
-    const cardProgram = new Program(gl, {
+    const cardProgram = new ProgramaEmEspera(gl, {
       vertex: cardVertex,
       fragment: cardFragment,
       transparent: true,
@@ -409,7 +410,7 @@ const FlexCarousel = ({
     };
     const lensMesh = new Mesh(gl, {
       geometry: new Triangle(gl),
-      program: new Program(gl, {
+      program: new ProgramaEmEspera(gl, {
         vertex: lensVertex,
         fragment: lensFragment,
         uniforms: lensUniforms,
@@ -741,7 +742,7 @@ const FlexCarousel = ({
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
-      if (!s || !slots.length) {
+      if (!s || !slots.length || !cardProgram.pronto() || !lensMesh.program.pronto()) {
         if (visible) raf = requestAnimationFrame(frame);
         return;
       }

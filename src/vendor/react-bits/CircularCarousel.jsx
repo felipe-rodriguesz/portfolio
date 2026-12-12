@@ -400,6 +400,10 @@ const CircularCarousel = ({
     const state = stateRef.current;
     let raf = 0;
     let visible = true;
+    // Adaptado para este site: a sombra de cada cartão é escrita direto nela, e só quando muda.
+    const dims = [];
+    const shades = new WeakMap();
+    const written = new WeakMap();
 
     const nearest = angle => Math.round(angle / settingsRef.current.step) * settingsRef.current.step;
 
@@ -538,6 +542,16 @@ const CircularCarousel = ({
 
       if (now < state.holdUntil) busy = true;
 
+      for (let index = 0; index < s.count; index++) {
+        const aim = incomingRef.current[index]?.dimmed ? 1 : 0;
+        const gap = aim - (dims[index] ?? 0);
+        if (s.reduced || Math.abs(gap) < 0.01) dims[index] = aim;
+        else {
+          dims[index] = aim - gap * Math.exp(-dt / 0.1);
+          busy = true;
+        }
+      }
+
       const ease = 1 - Math.exp(-dt / 0.35);
       const aimYaw = state.pointer.inside ? state.pointer.x * s.parallax * 9 : 0;
       const aimPitch = state.pointer.inside ? -state.pointer.y * s.parallax * 6 : 0;
@@ -595,7 +609,12 @@ const CircularCarousel = ({
         const facing = Math.cos(world * TO_RAD);
         if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
         const fade = s.depthFade * Math.pow((1 - facing) / 2, 1.25);
-        card.style.setProperty('--cc-depth', fade.toFixed(3));
+        const shade = (fade + (0.86 - fade) * (dims[index] ?? 0)).toFixed(2);
+        if (written.get(card) !== shade) {
+          written.set(card, shade);
+          if (!shades.has(card)) shades.set(card, card.getElementsByClassName('circular-carousel__shade'));
+          for (const element of shades.get(card)) element.style.opacity = shade;
+        }
       }
 
       const index = ((Math.round(-state.angle / s.step) % s.count) + s.count) % s.count || 0;

@@ -290,6 +290,7 @@ const VariableProximity = forwardRef((props, ref) => {
 
     const schedule = () => {
       dirty = true;
+      if (!visible) return; // fora da tela, nada muda à vista
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
@@ -325,7 +326,7 @@ const VariableProximity = forwardRef((props, ref) => {
     root.addEventListener('mouseleave', handleLeave);
 
     let observer = null;
-    if (waving && rootRef.current && 'IntersectionObserver' in window) {
+    if (rootRef.current && 'IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => {
         visible = entries.some(entry => entry.isIntersecting);
         schedule();

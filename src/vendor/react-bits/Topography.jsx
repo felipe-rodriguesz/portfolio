@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { INTERVALO } from '../../compilacao.js';
 import './Topography.css';
 
 const FOV = 0.32;
@@ -697,7 +698,8 @@ const Topography = ({
   lightMode = false,
   dpr,
   className = '',
-  style
+  style,
+  onReady
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -1288,6 +1290,7 @@ const Topography = ({
     };
 
     let sizedDpr = settingsRef.current.dpr;
+    let nextCheck = 0;
 
     const resize = () => {
       const s = settingsRef.current;
@@ -1306,7 +1309,8 @@ const Topography = ({
       if (!visible || document.hidden) return;
       if (!ready) {
         if (gl.isContextLost()) return;
-        if (!linked()) {
+        if (now < nextCheck || !linked()) {
+          if (now >= nextCheck) nextCheck = now + INTERVALO;
           raf = requestAnimationFrame(frame);
           return;
         }
@@ -1322,6 +1326,7 @@ const Topography = ({
           sculpt = null;
         }
         ready = true;
+        onReady?.();
         render();
       }
       const s = settingsRef.current;

@@ -47,7 +47,10 @@
         <span class="nome nome-atras" aria-hidden="true"><span data-peso="850 112 330">Felipe</span></span>
         <span class="nome nome-frente" aria-hidden="true"><span data-peso="850 112 330">Rodrigues</span></span>
       </h1>
-      <div class="retrato"><img src="/assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high"></div>
+      <div class="retrato"><picture>
+        <source type="image/avif" srcset="/assets/hero-portrait-760.avif 760w, /assets/hero-portrait.avif 975w" sizes="(max-width: 700px) min(94vw, 64vh), (max-width: 1100px) and (max-aspect-ratio: 1/1) min(94vw, 64vh), min(69vh, 712px, 44vw)">
+        <img src="/assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high">
+      </picture></div>
       <div class="hero-texto">
         <p>Estudo Engenharia de Computação na UTFPR, em Apucarana. Trabalho com engenharia de software, inteligência artificial e web fullstack.</p>
         <div class="acoes">
@@ -198,20 +201,20 @@
           <button type="button" aria-pressed="false" value="tarefas">Gerenciador de tarefas</button>
         </div>
         <ul class="tecnologias" data-tecnologias>
-          <li data-em="meiu devroast"><img src="/assets/skills/typescript.svg" alt="" width="28" height="28">TypeScript</li>
-          <li data-em="tarefas"><img src="/assets/skills/javascript.svg" alt="" width="28" height="28">JavaScript</li>
-          <li data-em="meiu devroast"><img src="/assets/skills/react.svg" alt="" width="28" height="28">React</li>
-          <li data-em="devroast"><img src="/assets/skills/nextjs.svg" alt="" width="28" height="28">Next.js</li>
-          <li data-em="tarefas"><img src="/assets/skills/html5.svg" alt="" width="28" height="28">HTML e CSS</li>
-          <li data-em="meiu tarefas"><img src="/assets/skills/nodejs.svg" alt="" width="28" height="28">Node.js</li>
-          <li data-em="meiu"><img src="/assets/skills/nestjs.svg" alt="" width="28" height="28">NestJS</li>
-          <li data-em="tarefas"><img src="/assets/skills/express.svg" alt="" width="28" height="28">Express</li>
-          <li data-em="meiu devroast tarefas"><img src="/assets/skills/postgresql.svg" alt="" width="28" height="28">PostgreSQL</li>
-          <li data-em="meiu devroast"><img src="/assets/skills/docker.svg" alt="" width="28" height="28">Docker</li>
-          <li data-em="leopanet"><img src="/assets/skills/python.svg" alt="" width="28" height="28">Python</li>
-          <li data-em="leopanet"><img src="/assets/skills/pytorch.svg" alt="" width="28" height="28">PyTorch</li>
-          <li data-em="leopanet"><img src="/assets/skills/scikitlearn.svg" alt="" width="28" height="28">scikit-learn</li>
-          <li data-em="meiu devroast leopanet tarefas"><img src="/assets/skills/git.svg" alt="" width="28" height="28">Git</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/typescript.svg" alt="" width="28" height="28" loading="lazy">TypeScript</li>
+          <li data-em="tarefas"><img src="/assets/skills/javascript.svg" alt="" width="28" height="28" loading="lazy">JavaScript</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/react.svg" alt="" width="28" height="28" loading="lazy">React</li>
+          <li data-em="devroast"><img src="/assets/skills/nextjs.svg" alt="" width="28" height="28" loading="lazy">Next.js</li>
+          <li data-em="tarefas"><img src="/assets/skills/html5.svg" alt="" width="28" height="28" loading="lazy">HTML e CSS</li>
+          <li data-em="meiu tarefas"><img src="/assets/skills/nodejs.svg" alt="" width="28" height="28" loading="lazy">Node.js</li>
+          <li data-em="meiu"><img src="/assets/skills/nestjs.svg" alt="" width="28" height="28" loading="lazy">NestJS</li>
+          <li data-em="tarefas"><img src="/assets/skills/express.svg" alt="" width="28" height="28" loading="lazy">Express</li>
+          <li data-em="meiu devroast tarefas"><img src="/assets/skills/postgresql.svg" alt="" width="28" height="28" loading="lazy">PostgreSQL</li>
+          <li data-em="meiu devroast"><img src="/assets/skills/docker.svg" alt="" width="28" height="28" loading="lazy">Docker</li>
+          <li data-em="leopanet"><img src="/assets/skills/python.svg" alt="" width="28" height="28" loading="lazy">Python</li>
+          <li data-em="leopanet"><img src="/assets/skills/pytorch.svg" alt="" width="28" height="28" loading="lazy">PyTorch</li>
+          <li data-em="leopanet"><img src="/assets/skills/scikitlearn.svg" alt="" width="28" height="28" loading="lazy">scikit-learn</li>
+          <li data-em="meiu devroast leopanet tarefas"><img src="/assets/skills/git.svg" alt="" width="28" height="28" loading="lazy">Git</li>
         </ul>
         <p class="ferramentas-nota">Nos projetos da graduação também usei Java, C++ e Fortran.</p>
       </div>

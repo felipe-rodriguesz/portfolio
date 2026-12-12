@@ -115,11 +115,9 @@ export function textoQueAcende() {
 export function logoEmRaios() {
   const caixa = $('[data-raio]');
   umaVez(caixa, () => {
-    const teste = document.createElement('canvas').getContext('webgl2');
-    if (!teste) { caixa.hidden = true; return; }
-    teste.getExtension('WEBGL_lose_context')?.loseContext();
-    import('./raio.jsx').then(({ montarRaio }) => montarRaio(caixa)).catch(() => { caixa.hidden = true; });
-  }, { rootMargin: '500px' });
+    const esconder = () => { caixa.hidden = true; };
+    import('./raio.jsx').then(({ montarRaio }) => montarRaio(caixa, esconder)).catch(esconder);
+  }, { rootMargin: '2500px' }); // o efeito mais demorado de compilar começa bem antes
 }
 
 /* Copiar e-mail, com a confirmação do próprio Felipe. */

@@ -7,6 +7,7 @@ import { marcador, transformarTexto, trocarTexto } from '../transicoes.js';
 import { setasDoTeclado } from '../secoes.js';
 import { campoDeDistancia, normalizar, numero, tracar } from '../numero.js';
 import { carregarRede, ler } from '../leitura.js';
+import { vigiarRitmo } from '../ritmo.js';
 import { criarMotor } from './motor.js';
 import { criarSom } from './som.js';
 import { melodia } from './melodia.js';
@@ -93,14 +94,16 @@ function montar(secao) {
     if (visivel && sozinho) pedir();
   };
   function pedir() { if (motor && !quadro) quadro = requestAnimationFrame(passo); }
+  let fator = 1;
   function medir() {
     const maximo = atual === 'forma' ? 1.5 : 2;
-    const escala = Math.min(devicePixelRatio || 1, maximo);
+    const escala = Math.min(devicePixelRatio || 1, maximo) * fator;
     const [w, h] = [Math.round(palco.clientWidth * escala), Math.round(palco.clientHeight * escala)];
     if (w && h && (w !== palco.width || h !== palco.height)) { palco.width = w; palco.height = h; }
     pedir();
   }
   new ResizeObserver(medir).observe(palco);
+  if (motor && !menosMovimento.matches) vigiarRitmo(palco, (novo) => { fator = novo; medir(); });
 
   /* Som */
   const som = criarSom({ aoTocar: (nota) => { tocadas.push({ ...nota, em: performance.now() }); pedir(); } });
@@ -280,12 +283,12 @@ function montar(secao) {
   palco.addEventListener('pointercancel', () => { largar(); forca = 0; });
   palco.addEventListener('pointerleave', () => { forca = 0; pedir(); });
 
-  const foto = new Image();
-  const fotoPronta = new Promise((pronta) => {
-    foto.onload = () => { motor?.definirFoto(foto); pedir(); pronta(); };
-    foto.onerror = pronta;
-  });
-  foto.src = $('.retrato img').src;
+  // A foto do topo já foi baixada. O bitmap é decodificado fora da linha principal.
+  const retrato = $('.retrato img');
+  const fotoPronta = retrato.decode()
+    .then(() => createImageBitmap(retrato, { premultiplyAlpha: 'premultiply' }).catch(() => retrato))
+    .then((foto) => { motor?.definirFoto(foto); pedir(); })
+    .catch(() => {});
 
   /* Uma versão escolhida na faixa abre no palco, com os controles já ajustados */
   faixa($('[data-lab-versoes]', secao), {

@@ -228,12 +228,16 @@ export const CAPAS = {
     let v = new Float32Array(nx * ny);
     const nucleos = [[10, 9, 5, 5, 0], [24, 7, 8, 5, 2.1], [17, 19, 9, 4, 4.2]];
     const escala = [[23, 11, 63], [90, 43, 242], [255, 107, 97], [220, 255, 110], [243, 240, 253]];
-    const cor = (k) => {
-      const p = min(0.999, max(0, k)) * (escala.length - 1);
-      const i = floor(p);
-      const f = floor((p - i) * 4) / 4; // degraus: cada faixa é uma isoterma
-      return `rgb(${escala[i].map((a, q) => floor(a + (escala[i + 1][q] - a) * f)).join()})`;
-    };
+    // Degraus: cada faixa é uma isoterma. As 16 cores ficam prontas, em RGBA.
+    const cores = new Uint32Array(Array.from({ length: 16 }, (_, n) => {
+      const i = floor(n / 4);
+      const [r, g, b] = escala[i].map((a, q) => floor(a + ((escala[i + 1][q] - a) * (n % 4)) / 4));
+      return ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+    }));
+    const mapa = Object.assign(document.createElement('canvas'), { width: nx, height: ny });
+    const mc = mapa.getContext('2d', { willReadFrequently: true });
+    const imagem = mc.createImageData(nx, ny);
+    const pixels = new Uint32Array(imagem.data.buffer);
     const simular = (t) => {
       nucleos.forEach(([x, y, lx, ly, fase]) => {
         const potencia = max(0, 0.35 + 0.65 * sin(t * 0.8 + fase)) * 0.075;
@@ -249,15 +253,16 @@ export const CAPAS = {
       [u, v] = [v, u];
     };
     for (let i = 0; i < 160; i++) simular(i * 0.03);
+    let feito = null;
     return (t) => {
-      simular(t);
-      simular(t);
-      for (let j = 0; j < ny; j++) {
-        for (let i = 0; i < nx; i++) {
-          c.fillStyle = cor(u[j * nx + i] * 0.62);
-          c.fillRect((i * w) / nx, (j * h) / ny, w / nx + 1, h / ny + 1);
-        }
-      }
+      // 120 passos por segundo, qualquer que seja o ritmo da tela.
+      const passos = feito === null ? 2 : min(16, Math.round((t - feito) * 120));
+      feito = t;
+      for (let i = 0; i < passos; i++) simular(t);
+      for (let k = 0; k < pixels.length; k++) pixels[k] = cores[floor(min(0.999, max(0, u[k] * 0.62)) * 16)];
+      mc.putImageData(imagem, 0, 0);
+      c.imageSmoothingEnabled = false;
+      c.drawImage(mapa, 0, 0, w, h);
     };
   },
 };

@@ -2,7 +2,7 @@
  * O FR em raios, no fim da página. Componente ElectricLogo, do React Bits (https://reactbits.dev).
  * Quando o e-mail é copiado, o logo vira um sinal de visto e depois volta.
  */
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ElectricLogo, { prepareShape } from './vendor/react-bits/ElectricLogo.jsx';
 import { menosMovimento } from './util.js';
@@ -47,4 +47,12 @@ function Raio() {
   );
 }
 
-export const montarRaio = (caixa) => createRoot(caixa).render(<Raio />);
+// Sem WebGL 2 o componente falha ao montar, e o espaço dele some.
+class Rede extends Component {
+  state = { caiu: false };
+  static getDerivedStateFromError() { return { caiu: true }; }
+  componentDidCatch() { this.props.aoCair(); }
+  render() { return this.state.caiu ? null : this.props.children; }
+}
+
+export const montarRaio = (caixa, aoCair) => createRoot(caixa).render(<Rede aoCair={aoCair}><Raio /></Rede>);

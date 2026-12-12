@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { aoCompilar } from '../../compilacao.js';
 import './DotField.css';
 
 const PIXEL_BUDGET = 9e6;
@@ -258,11 +259,6 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
   return shader;
 };
 
@@ -280,18 +276,21 @@ const link = gl => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
+  return { program, uniforms: {} };
+};
+
+// Adaptado para este site: o resultado só é lido depois da compilação em segundo plano.
+const resolve = (gl, { program, uniforms }) => {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     console.error(gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return null;
+    return false;
   }
-  const uniforms = {};
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let index = 0; index < count; index++) {
     const info = gl.getActiveUniform(program, index);
     if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
   }
-  return { program, uniforms };
+  return true;
 };
 
 const DotField = ({
@@ -318,11 +317,13 @@ const DotField = ({
   opacity = 1,
   maxDevicePixelRatio = 2,
   className = '',
-  style
+  style,
+  onReady
 }) => {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
+  const [engine, setEngine] = useState(null);
   const [generation, setGeneration] = useState(0);
 
   const radius = clamp(dotRadius, 0.25, 12);
@@ -374,7 +375,18 @@ const DotField = ({
       powerPreference: 'high-performance'
     });
     const shader = gl ? link(gl) : null;
-    if (!gl || !shader) return;
+    if (!gl || !shader) return undefined;
+    return aoCompilar(gl, [shader.program], () => {
+      if (resolve(gl, shader)) setEngine({ gl, shader });
+    });
+  }, [generation]);
+
+  useEffect(() => {
+    if (!engine) return undefined;
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    const { gl, shader } = engine;
+    onReady?.();
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const vao = gl.createVertexArray();
@@ -639,7 +651,7 @@ const DotField = ({
         gl.deleteProgram(shader.program);
       }
     };
-  }, [generation]);
+  }, [engine]);
 
   return (
     <div ref={containerRef} className={`dot-field${className ? ` ${className}` : ''}`} style={style}>

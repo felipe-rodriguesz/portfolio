@@ -115,12 +115,7 @@
 
 .circular-carousel__shade {
   background: var(--cc-fade);
-  opacity: var(--cc-depth, 0);
-  transition: opacity 0.3s ease;
-}
-
-.circular-carousel__card[data-dimmed] .circular-carousel__shade {
-  opacity: 0.86;
+  opacity: 0;
 }
 
 .circular-carousel__inner {

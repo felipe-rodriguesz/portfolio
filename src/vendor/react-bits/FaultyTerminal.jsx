@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { aoCompilar } from '../../compilacao.js';
 import './FaultyTerminal.css';
 
 const INTRO_SECONDS = 2;
@@ -158,7 +159,10 @@ const fontArray = `const uint FONT[${FONT_BITS.length}] = uint[${FONT_BITS.lengt
   bits => `${bits}u`
 ).join(', ')});`;
 
-const MAIN_FRAGMENT = `#version 300 es
+// Adaptado para este site: as opções que não mudam com o tempo entram no shader como constantes, e os
+// trechos repetidos viram laços. O desenho é o mesmo, e a compilação cai de uns 7 s para menos de 1 s.
+const float = value => Number(value).toFixed(4);
+const mainFragment = s => `#version 300 es
 precision highp float;
 precision highp int;
 
@@ -172,19 +176,19 @@ uniform float uGlitchAmount;
 uniform float uFlickerAmount;
 uniform float uChromaticAberration;
 uniform float uDither;
-uniform float uCurvature;
+const float uCurvature = ${float(s.curvature)};
 uniform vec3 uTint;
 uniform float uBrightness;
-uniform float uLightMode;
+const float uLightMode = ${float(s.lightMode ? 1 : 0)};
 uniform sampler2D uRings0;
 uniform sampler2D uRings1;
 uniform ivec2 uOrigin;
 uniform ivec2 uCellCount;
-uniform int uGlyphs;
+const int uGlyphs = ${s.glyphs};
 uniform float uGlow;
 uniform float uScramble;
 uniform float uMouseGlow;
-uniform float uVignette;
+const float uVignette = ${float(s.vignette)};
 uniform vec4 uClicks[${MAX_CLICKS}];
 uniform int uClickMode;
 uniform float uClickSeconds;
@@ -296,9 +300,10 @@ vec2 getLight(vec2 p) {
   float middle = digit(p);
 
   const float off = 0.002;
-  float sum = digit(p + vec2(-off, -off)) + digit(p + vec2(0.0, -off)) + digit(p + vec2(off, -off)) +
-              digit(p + vec2(-off, 0.0)) + digit(p + vec2(0.0, 0.0)) + digit(p + vec2(off, 0.0)) +
-              digit(p + vec2(-off, off)) + digit(p + vec2(0.0, off)) + digit(p + vec2(off, off));
+  float sum = middle;
+  for (int k = 0; k < 9; k++) {
+    if (k != 4) sum += digit(p + off * vec2(float(k % 3 - 1), float(k / 3 - 1)));
+  }
 
   return vec2(0.9 * middle, sum * 0.1 * bar);
 }
@@ -377,17 +382,21 @@ void main() {
 
   vec2 p = uv * uScale;
   pixelHeat = 0.0;
-  vec2 lightG = getLight(p);
-  float heat = pixelHeat;
-  vec2 lightR = lightG;
-  vec2 lightB = lightG;
-
   float split = uChromaticAberration + clickSplit * 6.0;
-  if (split != 0.0) {
-    vec2 ca = vec2(split) / iResolution.xy;
-    lightR = getLight(p + ca);
-    lightB = getLight(p - ca);
+  vec2 ca = vec2(split) / iResolution.xy;
+  vec2 light[3];
+  float heat = 0.0;
+  for (int k = 0; k < 3; k++) {
+    if (k > 0 && split == 0.0) {
+      light[k] = light[0];
+      continue;
+    }
+    light[k] = getLight(p + ca * (k == 0 ? 0.0 : k == 1 ? 1.0 : -1.0));
+    if (k == 0) heat = pixelHeat;
   }
+  vec2 lightG = light[0];
+  vec2 lightR = light[1];
+  vec2 lightB = light[2];
 
   if (uGlow > 0.0) {
     float bloom = uGlow * 0.2 * glowAt(p);
@@ -452,9 +461,7 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
+  return shader;
 };
 
 const link = (gl, fragmentSource) => {
@@ -467,11 +474,12 @@ const link = (gl, fragmentSource) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  const uniforms = {};
+  return { program, uniforms: {} };
+};
+
+// Adaptado para este site: o resultado só é lido depois da compilação em segundo plano.
+const resolve = (gl, { program, uniforms }) => {
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
@@ -479,7 +487,7 @@ const link = (gl, fragmentSource) => {
     const name = info.name.replace(/\[0\]$/, '');
     uniforms[name] = gl.getUniformLocation(program, name);
   }
-  return { program, uniforms };
+  return true;
 };
 
 const hexToRgb = hex => {
@@ -527,11 +535,13 @@ export default function FaultyTerminal({
   dpr,
   className = '',
   style,
+  onReady,
   ...rest
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
+  const [engine, setEngine] = useState(null);
   const settings = {
     scale: Math.max(0.05, scale),
     gridX: Math.max(0.1, (gridMul?.[0] ?? 2) * 15),
@@ -578,8 +588,19 @@ export default function FaultyTerminal({
     });
     if (!container || !canvas || !gl) return undefined;
     const cellShader = link(gl, CELL_FRAGMENT);
-    const mainShader = link(gl, MAIN_FRAGMENT);
+    const mainShader = link(gl, mainFragment(settingsRef.current));
     if (!cellShader || !mainShader) return undefined;
+    return aoCompilar(gl, [cellShader.program, mainShader.program], () => {
+      if (resolve(gl, cellShader) && resolve(gl, mainShader)) setEngine({ gl, cellShader, mainShader });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!engine) return undefined;
+    const container = containerRef.current;
+    const canvas = canvasRef.current;
+    const { gl, cellShader, mainShader } = engine;
+    onReady?.();
     const cu = cellShader.uniforms;
     const mu = mainShader.uniforms;
     const vao = gl.createVertexArray();
@@ -708,17 +729,13 @@ export default function FaultyTerminal({
       gl.uniform1f(mu.uFlickerAmount, reduce ? 0 : s.flickerAmount);
       gl.uniform1f(mu.uChromaticAberration, s.chromaticAberration);
       gl.uniform1f(mu.uDither, s.dither);
-      gl.uniform1f(mu.uCurvature, s.curvature);
       gl.uniform3fv(mu.uTint, hexToRgb(s.tint));
       gl.uniform1f(mu.uBrightness, s.brightness);
-      gl.uniform1f(mu.uLightMode, s.lightMode ? 1 : 0);
       gl.uniform2i(mu.uOrigin, cells.x, cells.y);
       gl.uniform2i(mu.uCellCount, cells.w, cells.h);
-      gl.uniform1i(mu.uGlyphs, s.glyphs);
       gl.uniform1f(mu.uGlow, s.glow);
       gl.uniform1f(mu.uScramble, s.scramble);
       gl.uniform1f(mu.uMouseGlow, s.mouseGlow);
-      gl.uniform1f(mu.uVignette, s.vignette);
       gl.uniform4fv(mu.uClicks, clicks);
       gl.uniform1i(mu.uClickMode, s.clickEffect);
       gl.uniform1f(mu.uClickSeconds, s.clickSeconds);
@@ -728,8 +745,10 @@ export default function FaultyTerminal({
       gl.bindVertexArray(null);
     };
 
+    let sizedDpr = 0;
     const resize = () => {
       const s = settingsRef.current;
+      sizedDpr = s.dpr;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
       view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
@@ -746,6 +765,7 @@ export default function FaultyTerminal({
       raf = 0;
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
+      if (s.dpr !== sizedDpr) resize();
       const dt = last ? clamp((now - last) / 1000, 0.001, 1 / 20) : 1 / 60;
       last = now;
       clock += dt;
@@ -851,7 +871,7 @@ export default function FaultyTerminal({
       gl.deleteProgram(mainShader.program);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
+  }, [engine]);
 
   useEffect(() => {
     wakeRef.current?.();

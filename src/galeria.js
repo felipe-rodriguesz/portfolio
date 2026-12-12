@@ -11,14 +11,18 @@ export function galeria() {
   const contagem = $('[data-contagem]');
   const mover = marcador(barra, $('.t-tabs-pill', barra), () => botoes.find((b) => b.getAttribute('aria-pressed') === 'true'));
   const controle = { estado() {}, focar() {} };
-  const animar = relogio(caixa);
+  let frente = 0;
+  const animar = relogio(caixa, (i) => {
+    const longe = Math.abs(i - frente);
+    return Math.min(longe, itens.length - longe);
+  });
 
-  const projetos = itens.map((li) => ({
+  const projetos = itens.map((li, i) => ({
     nome: $('strong', li).textContent,
     feitoCom: $('span:last-child', li).textContent,
     endereco: $('a', li).href,
     categoria: li.dataset.categoria,
-    animar: (tela) => animar(tela, li.dataset.capa),
+    animar: (tela) => animar(tela, li.dataset.capa, i),
   }));
 
   barra.addEventListener('click', (e) => {
@@ -48,7 +52,7 @@ export function galeria() {
     import('./anel.jsx').then(({ montarAnel }) => montarAnel(caixa, {
       projetos,
       controle,
-      aoMudar: (n) => itens.forEach((li, i) => li.toggleAttribute('data-frente', i === n)),
+      aoMudar: (n) => { frente = n; itens.forEach((li, i) => li.toggleAttribute('data-frente', i === n)); },
       aoPronto: () => {
         const categoria = botoes.find((b) => b.getAttribute('aria-pressed') === 'true').value;
         if (categoria !== 'todos') controle.estado({ categoria });
@@ -57,16 +61,25 @@ export function galeria() {
   }, { rootMargin: '700px' });
 }
 
-/* Um relógio só para todas as capas, que anda apenas enquanto o anel está na tela. */
-function relogio(caixa) {
+/*
+ * Um relógio só para todas as capas, que anda apenas enquanto o anel está na tela.
+ * A capa da frente é redesenhada a cada quadro; as outras, em rodízio, menos quanto mais ao fundo.
+ */
+const INTERVALOS = [1, 2, 4, 8, 8];
+function relogio(caixa, distancia) {
   const capas = new Set();
   let visivel = false;
   let quadro = 0;
   let antes = 0;
+  let contagem = 0;
   const passo = (agora) => {
     const dt = Math.min(0.05, (agora - antes) / 1000 || 0.016);
     antes = agora;
-    capas.forEach((c) => { c.t += dt; c.desenhar(c.t); });
+    contagem++;
+    capas.forEach((c) => {
+      c.t += dt;
+      if ((contagem + c.indice) % INTERVALOS[distancia(c.indice)] === 0) c.desenhar(c.t);
+    });
     quadro = visivel ? requestAnimationFrame(passo) : 0;
   };
   const andar = () => {
@@ -75,8 +88,8 @@ function relogio(caixa) {
     quadro = requestAnimationFrame(passo);
   };
   aoVer(caixa, (v) => { visivel = v; andar(); });
-  return (tela, nome) => {
-    const c = { t: 3, desenhar: CAPAS[nome](tela.getContext('2d'), tela.width, tela.height) };
+  return (tela, nome, indice) => {
+    const c = { t: 3, indice, desenhar: CAPAS[nome](tela.getContext('2d'), tela.width, tela.height) };
     c.desenhar(c.t);
     capas.add(c);
     andar();

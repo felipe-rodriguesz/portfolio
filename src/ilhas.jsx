@@ -7,6 +7,7 @@ import { Component, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import VariableProximity from './vendor/react-bits/VariableProximity.jsx';
 import { $$, aoVer, menosMovimento, umaVez } from './util.js';
+import { vigiarRitmo } from './ritmo.js';
 
 const celular = matchMedia('(max-width: 700px)');
 
@@ -61,40 +62,59 @@ class Rede extends Component {
 let roastLigado = false;
 document.addEventListener('roast', (e) => { roastLigado = e.detail; });
 
-function Fundo({ Efeito, ajustes, fixos }) {
+function Fundo({ caixa, Efeito, ajustes, fixos }) {
   const [roast, setRoast] = useState(roastLigado);
+  const [fator, setFator] = useState(1);
   useEffect(() => {
     const ouvir = (e) => setRoast(e.detail);
     setRoast(roastLigado); // pode ter mudado entre o desenho e este momento
     document.addEventListener('roast', ouvir);
     return () => document.removeEventListener('roast', ouvir);
   }, []);
-  return <Efeito {...ajustes({ roast })} {...fixos} />;
+  useEffect(() => (menosMovimento.matches ? undefined : vigiarRitmo(caixa, setFator)), [caixa]);
+
+  const { dpr, maxDevicePixelRatio, ...resto } = ajustes({ roast });
+  // Nunca mais pixels do que a tela tem, e menos ainda se o aparelho não acompanhar.
+  const pixels = Math.min(devicePixelRatio || 1, dpr ?? maxDevicePixelRatio) * fator;
+  const resolucao = dpr ? { dpr: pixels } : { maxDevicePixelRatio: pixels };
+  return <Efeito {...resto} {...resolucao} {...fixos} />;
 }
+
+// Os fundos recém-vistos ficam montados e parados, para a volta ser imediata. O limite existe
+// porque cada um ocupa uma vaga de WebGL, e os celulares só dão oito por página.
+const MONTADOS = 3;
+const montados = [];
 
 function montarFundo(caixa) {
   const { baixar, ajustes, entrada = 'intro' } = FUNDOS[caixa.dataset.fundoVivo];
   let raiz = null;
-  let perto = false;
   let estreia = true; // a animação de entrada só acontece na primeira vez
-  // Longe da tela o fundo é desmontado, para a placa de vídeo cuidar só do que aparece.
+  const fundo = { perto: false, desmontar };
+
+  function desmontar() {
+    const tela = caixa.querySelector('canvas');
+    raiz?.unmount();
+    tela?.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); // nem todo componente libera sozinho
+    raiz = null;
+    caixa.removeAttribute('data-vivo');
+    montados.splice(montados.indexOf(fundo), 1);
+  }
+
   aoVer(caixa, async (visivel) => {
-    perto = visivel;
-    if (!visivel) {
-      const tela = caixa.querySelector('canvas');
-      raiz?.unmount();
-      tela?.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); // nem todo componente libera sozinho
-      raiz = null;
-      caixa.removeAttribute('data-vivo');
-      return;
-    }
+    fundo.perto = visivel;
+    if (!visivel) return;
     const modulo = await baixar().catch(() => null);
-    if (!modulo || !perto || raiz) return;
+    if (!modulo || !fundo.perto) return;
+    // O navegador pode ter tomado a vaga de WebGL enquanto a seção estava longe.
+    if (raiz && caixa.querySelector('canvas')?.getContext('webgl2')?.isContextLost()) desmontar();
+    if (raiz) return;
+    montados.push(fundo);
+    if (montados.length > MONTADOS) montados.find((f) => !f.perto)?.desmontar();
     raiz = createRoot(caixa);
-    raiz.render(<Rede><Fundo Efeito={modulo.default} ajustes={ajustes} fixos={{ [entrada]: estreia }} /></Rede>);
-    caixa.setAttribute('data-vivo', '');
+    const fixos = { [entrada]: estreia, onReady: () => caixa.setAttribute('data-vivo', '') };
+    raiz.render(<Rede><Fundo caixa={caixa} Efeito={modulo.default} ajustes={ajustes} fixos={fixos} /></Rede>);
     estreia = false;
-  }, { rootMargin: '400px' });
+  }, { rootMargin: '1200px' }); // com folga, para a compilação terminar antes de a seção chegar
 }
 
 // "peso largura peso-perto-do-cursor": a mesma ideia dos algarismos da rede.

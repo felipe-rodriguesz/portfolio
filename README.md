@@ -24,6 +24,8 @@ A passagem de um mundo para o outro é feita em 28 colunas de pixels, a mesma gr
 - `src/passagens.js`: transição de pixels entre as seções.
 - `src/galeria.js`, `src/anel.jsx` e `src/capas.js`: anel de projetos, filtro por categoria e uma miniatura em código para cada projeto.
 - `src/laboratorio/`: motor WebGL, som, controles e faixa de versões do laboratório.
+- `src/compilacao.js` e `src/programa.js`: compilam os shaders em segundo plano, para a rolagem não parar.
+- `src/ritmo.js`: baixa a resolução de um efeito se o aparelho não acompanhar.
 - `src/estilo/`: cores, tipografia, transições e movimento.
 - `public/assets/`: imagens, fonte, ícones e os pesos da rede em int8 (`rede/leopanet.bin`, 62 KB).
 - `docs/`: decisões de design e de movimento.
