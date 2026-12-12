@@ -1,25 +1,39 @@
-# Felipe Rodrigues — Computer Engineering
+# Portfólio de Felipe Rodrigues
 
-Portfólio pessoal com foco em engenharia de software, inteligência artificial e desenvolvimento web fullstack.
+Engenharia de software, inteligência artificial e desenvolvimento web fullstack.
 
 **Site:** https://felipe-rodriguesz.github.io/portfolio/
 
+## A ideia
+
+Cada projeto aparece no próprio mundo: ocupa a tela com as cores do produto dele. O violeta é o território do autor, no topo e no contato.
+
+O momento principal é uma rede neural de verdade. A pessoa desenha um número e a LeNet-5 treinada no [LeopaNet](https://github.com/felipe-rodriguesz/LeopaNet) lê ao vivo, no navegador, sem servidor. A certeza da rede define o peso de cada algarismo.
+
 ## Estrutura
 
-- `index.html`: conteúdo e semântica, seis projetos, retrato e diagramas SVG próprios.
-- `styles.css`: tokens, composição editorial, componentes e breakpoints.
-- `script.js`: menu, cópia de e-mail, carrossel nativo e indicação de seção ativa.
-- `preloader.js`: intro com progresso dos recursos essenciais, saída suave e limite de segurança de seis segundos.
-- `motion.js`: timelines, máscaras, desenho SVG e profundidade com GSAP/ScrollTrigger 3.13.0.
-- `assets/vendor/`: dependências fixadas, servidas localmente; avisos de licença preservados.
-- `docs/design-audit.md`: auditoria e decisões de design/performance.
+- `index.html`: conteúdo e semântica.
+- `styles.css`: cores, tipografia, seções e movimento.
+- `app.js`: desenho, abas do MEIU, comparador do DevRoast, filtro de tecnologias e cópia do e-mail.
+- `leopanet.js`: a rede em JavaScript puro (convolução, pooling e camadas densas).
+- `assets/rede/leopanet.bin`: pesos do `leopanet_mnist.pth` em int8, com 62 KB.
+- `docs/direcao.md`: decisões de design e de movimento.
 
-HTML/CSS/JavaScript, sem etapa de build. Conteúdo disponível mesmo sem o sistema de motion. Reduced motion desativa as timelines. Scroll nativo; nenhuma cena WebGL ou loop gráfico permanente. Ícones de tecnologias e redes do [Devicon](https://github.com/devicons/devicon). Duas capas são screenshots reais e quatro são ilustrações.
+HTML, CSS e JavaScript, sem build e sem dependências. Fonte [Archivo](https://github.com/Omnibus-Type/Archivo), com licença OFL, servida localmente. Ícones do [Devicon](https://github.com/devicons/devicon). As telas do MEIU são do sistema real, com dados fictícios.
+
+## A rede
+
+| Versão | Acerto nas 10 mil imagens de teste do MNIST |
+| :-- | :-- |
+| Notebook, em PyTorch | 98,92% |
+| Navegador, em int8 | 98,96% |
+
+Antes da leitura, o desenho passa pelo mesmo preparo do MNIST: cabe em 20 × 20 pixels e é centralizado pelo centro de massa em um quadro de 28 × 28.
 
 ## Executar
 
 ```bash
-python3 -m http.server 8000
+python -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. O workflow `.github/workflows/deploy.yml` publica `main` no GitHub Pages.
+Abra `http://localhost:8000`. O workflow `.github/workflows/deploy.yml` publica a `main` no GitHub Pages.

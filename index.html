@@ -2,146 +2,214 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <style>
-    #preloader{display:none}html.is-loading{overflow:hidden}
-    html.is-loading #preloader{display:grid;position:fixed;inset:0;z-index:1000;place-items:center;background:#0b1017;color:#f0f0e9}
-  </style>
-  <script>
-    (() => {
-      document.documentElement.classList.add('is-loading');
-      let resolve, finished = false;
-      window.portfolioReady = new Promise(done => { resolve = done; });
-      window.finishPortfolioLoading = () => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(window.portfolioLoadingTimeout);
-        document.documentElement.classList.remove('is-loading');
-        document.querySelectorAll('[data-loading-inert]').forEach(el => { el.inert = false; el.removeAttribute('data-loading-inert'); });
-        document.getElementById('preloader')?.remove();
-        resolve();
-      };
-      window.portfolioLoadingTimeout = setTimeout(window.finishPortfolioLoading, 6000);
-      window.addEventListener('pageshow', event => { if (event.persisted) window.finishPortfolioLoading(); });
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d1c">
-  <meta name="description" content="Portfólio de Felipe Rodrigues, estudante de Engenharia de Computação na UTFPR. Projetos de engenharia de software, inteligência artificial e desenvolvimento web fullstack.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Felipe Rodrigues | Engenharia de Software, IA e Web Fullstack">
-  <meta property="og:description" content="Aplicações web completas, projetos com IA e minha trajetória na Engenharia de Computação.">
-  <meta property="og:url" content="https://felipe-rodriguesz.github.io/portfolio/">
-  <link rel="canonical" href="https://felipe-rodriguesz.github.io/portfolio/">
-  <link rel="icon" href="assets/felipe-logo.png?v=1" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=foto-1">
   <title>Felipe Rodrigues | Engenharia de Software, IA e Web Fullstack</title>
+  <meta name="description" content="Portfólio de Felipe Rodrigues, estudante de Engenharia de Computação na UTFPR. Desenhe um número, veja uma rede neural treinada por ele ler ao vivo e conheça os projetos de software, IA e web fullstack.">
+  <meta name="theme-color" content="#5a2bf2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Felipe Rodrigues | Engenharia de Software, IA e Web Fullstack">
+  <meta property="og:description" content="Desenhe um número e veja uma rede neural treinada por mim ler ao vivo. Projetos de software, IA e web fullstack.">
+  <meta property="og:url" content="https://felipe-rodriguesz.github.io/portfolio/">
+  <meta property="og:image" content="https://felipe-rodriguesz.github.io/portfolio/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://felipe-rodriguesz.github.io/portfolio/">
+  <link rel="icon" href="assets/logo-fr.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=mundos-1">
+  <script src="app.js?v=mundos-1" type="module"></script>
 </head>
 <body>
-  <div id="preloader" role="status" aria-label="Carregando o portfólio de Felipe Rodrigues">
-    <div class="loader-content">
-      <div class="loader-monogram" aria-hidden="true"><img class="loader-logo-base" src="assets/felipe-logo.png" alt="" width="1280" height="1280"><span class="loader-fill"><img src="assets/felipe-logo.png" alt="" width="1280" height="1280"></span></div>
-      <div class="loader-identity" aria-hidden="true">FELIPE RODRIGUES<span>COMPUTER ENGINEERING</span></div>
-      <div class="loader-progress" aria-hidden="true"><span class="loader-track"><i></i></span><span class="loader-percent">0%</span></div>
-    </div>
-  </div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="#inicio" aria-label="Felipe Rodrigues, voltar ao início"><span class="brand-logo" aria-hidden="true"><img src="assets/felipe-logo.png" alt="" width="1280" height="1280"></span><span>FELIPE RODRIGUES</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#tecnologias">Habilidades</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
-    <a class="button button-small header-cta" href="#contato">Entrar em contato <span aria-hidden="true">↗</span></a>
-  </div><span class="scroll-progress" aria-hidden="true"></span></header>
+
+  <header class="topo" data-topo>
+    <a class="marca" href="#inicio" aria-label="Felipe Rodrigues, voltar ao início"><img src="assets/logo-fr.webp" alt="" width="88" height="88"></a>
+    <nav aria-label="Navegação principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-line"></span> COMPUTER ENGINEERING · UTFPR</span>
-        <h1 id="hero-title" aria-label="Felipe Rodrigues"><span class="title-line"><span>Felipe</span></span><span class="title-line"><span>Rodrigues<span class="title-dot">.</span></span></span></h1>
-        <div class="hero-role">Engenharia de software, IA e <em>web fullstack.</em></div><p>Estudo Engenharia de Computação na UTFPR e desenvolvo aplicações web completas, da interface ao banco de dados, cada vez mais com inteligência artificial no meio.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projetos">Ver meus projetos <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://github.com/felipe-rodriguesz" target="_blank" rel="noopener noreferrer">Explorar GitHub <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-stack"><span class="mini-label">TECNOLOGIAS EM DESTAQUE</span><ul aria-label="Tecnologias em destaque"><li><img src="assets/skills/typescript.svg" alt="TypeScript" title="TypeScript" width="38" height="38"></li><li><img src="assets/skills/react.svg" alt="React" title="React" width="38" height="38"></li><li><img class="icon-light" src="assets/skills/nextjs.svg" alt="Next.js" title="Next.js" width="38" height="38"></li><li><img src="assets/skills/nodejs.svg" alt="Node.js" title="Node.js" width="38" height="38"></li><li><img src="assets/skills/nestjs.svg" alt="NestJS" title="NestJS" width="38" height="38"></li><li><img src="assets/skills/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="38" height="38"></li><li><img src="assets/skills/python.svg" alt="Python" title="Python" width="38" height="38"></li><li><img src="assets/skills/pytorch.svg" alt="PyTorch" title="PyTorch" width="38" height="38"></li></ul></div>
-      </div>
-      <div class="hero-visual">
-        <div class="portrait-halo" aria-hidden="true"></div>
-        <div class="hero-light" aria-hidden="true"><div class="light-field light-violet"></div><div class="light-field light-blue"></div><div class="light-field light-cyan"></div><div class="light-horizon"></div></div>
-        <svg class="engineering-orbit" viewBox="0 0 600 600" fill="none" aria-hidden="true"><circle cx="300" cy="300" r="260"/><ellipse cx="300" cy="300" rx="260" ry="95" transform="rotate(-35 300 300)"/><path d="M40 300H560M300 40V560"/><circle class="orbit-node" cx="87" cy="151" r="5"/></svg>
-        <div class="portrait-frame"><img src="assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high"></div>
-        <div class="visual-caption"><span>SOFTWARE / IA / WEB</span><span>Apucarana, PR ↗</span></div>
-      </div>
-      <div class="hero-bottom"><span>DA INTERFACE À LÓGICA. DO CÓDIGO À PRÁTICA.</span><a href="#sobre">Explore o portfólio <span aria-hidden="true">↓</span></a></div>
-    </div></section>
-    <div class="profile-sections">
-    <section class="section section-about" id="sobre" aria-labelledby="about-title"><div class="container about-grid">
-      <div class="about-copy"><span class="section-kicker">01 / SOBRE MIM</span><h2 id="about-title">Aprender, construir <span>e entender como funciona.</span></h2><p>Na Engenharia de Computação, encontrei espaço para unir programação e resolução de problemas. Hoje meu foco está em engenharia de software, inteligência artificial e desenvolvimento web fullstack.</p><p>Também faço parte da RoboAP, a equipe de competição de robótica da UTFPR, onde trabalho no software de robôs autônomos. Lá e nos projetos em grupo, aprendi a investigar erros, testar soluções e trabalhar com pessoas de áreas diferentes.</p><a class="text-link" href="https://www.linkedin.com/in/felipe-dos-santos-rodrigues-bb187b289/" target="_blank" rel="noopener noreferrer">Ver mais sobre mim <span aria-hidden="true">↗</span></a></div>
-      <div class="experience-grid" aria-label="Áreas de atuação"><div class="experience-card"><span class="experience-icon" aria-hidden="true">⌘</span><strong>Software</strong><span>Testes, regras de negócio e documentação</span></div><div class="experience-card"><span class="experience-icon" aria-hidden="true">◎</span><strong>IA</strong><span>LLMs em produtos web e visão computacional</span></div><div class="experience-card"><span class="experience-icon" aria-hidden="true">⌨</span><strong>Web fullstack</strong><span>Interfaces, APIs e bancos de dados</span></div><div class="experience-card"><span class="experience-icon" aria-hidden="true">⚙</span><strong>RoboAP</strong><span>Software para robôs autônomos em equipe</span></div></div>
-    </div></section>
-    <section class="section section-skills" id="tecnologias" aria-labelledby="skills-title"><div class="container">
-      <div class="section-heading centered"><span class="section-kicker">02 / HABILIDADES</span><h2 id="skills-title">Tecnologias e onde usei cada uma</h2></div>
-      <div class="system-map" aria-label="Aplicações conectam interface, lógica e dados"><span>Interface</span><svg viewBox="0 0 180 24" aria-hidden="true"><path d="M0 12H180"/><path d="m172 6 7 6-7 6"/></svg><span>Lógica</span><svg viewBox="0 0 180 24" aria-hidden="true"><path d="M0 12H180"/><path d="m172 6 7 6-7 6"/></svg><span>Dados</span></div><div class="skills-grid">
-        <div class="skill-column" data-group="Web">
-          <div class="skill-item"><img src="assets/skills/javascript.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">JavaScript</span><span class="skill-use">Gerenciador de tarefas</span></div></div>
-          <div class="skill-item"><img src="assets/skills/typescript.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">TypeScript</span><span class="skill-use">MEIU e DevRoast</span></div></div>
-          <div class="skill-item"><img src="assets/skills/react.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">React</span><span class="skill-use">MEIU e DevRoast</span></div></div>
-          <div class="skill-item"><img class="icon-light" src="assets/skills/nextjs.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Next.js</span><span class="skill-use">DevRoast</span></div></div>
-          <div class="skill-item"><img src="assets/skills/html5.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">HTML e CSS</span><span class="skill-use">Este portfólio</span></div></div>
-        </div>
-        <div class="skill-column" data-group="Backend &amp; dados">
-          <div class="skill-item"><img src="assets/skills/nodejs.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Node.js</span><span class="skill-use">Gerenciador de tarefas e Tasks API</span></div></div>
-          <div class="skill-item"><img src="assets/skills/nestjs.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">NestJS</span><span class="skill-use">MEIU</span></div></div>
-          <div class="skill-item"><img class="icon-light" src="assets/skills/express.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Express</span><span class="skill-use">Gerenciador de tarefas</span></div></div>
-          <div class="skill-item"><img src="assets/skills/postgresql.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">PostgreSQL</span><span class="skill-use">MEIU, DevRoast e tarefas</span></div></div>
-          <div class="skill-item"><img src="assets/skills/java.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Java</span><span class="skill-use">SistemaPagamentos e compiladores</span></div></div>
-        </div>
-        <div class="skill-column" data-group="IA &amp; ferramentas">
-          <div class="skill-item"><img src="assets/skills/python.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Python</span><span class="skill-use">LeopaNet e InvestPlan</span></div></div>
-          <div class="skill-item"><img src="assets/skills/pytorch.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">PyTorch</span><span class="skill-use">LeNet-5 para ler dígitos</span></div></div>
-          <div class="skill-item"><img src="assets/skills/scikitlearn.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">scikit-learn</span><span class="skill-use">Reconhecimento de gestos</span></div></div>
-          <div class="skill-item"><img src="assets/skills/docker.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Docker</span><span class="skill-use">MEIU e DevRoast</span></div></div>
-          <div class="skill-item"><img src="assets/skills/git.svg" alt="" loading="lazy"><div class="skill-detail"><span class="skill-name">Git</span><span class="skill-use">Todos os projetos</span></div></div>
+    <section class="hero" id="inicio" data-fundo="violeta" aria-labelledby="nome">
+      <h1 id="nome" aria-label="Felipe Rodrigues">
+        <span class="nome nome-atras" aria-hidden="true"><span>Felipe</span></span>
+        <span class="nome nome-frente" aria-hidden="true"><span>Rodrigues</span></span>
+      </h1>
+      <div class="retrato"><img src="assets/hero-portrait.webp" alt="Felipe Rodrigues de headset, fazendo sinal de positivo" width="975" height="1410" fetchpriority="high"></div>
+      <div class="hero-texto">
+        <p>Estudo Engenharia de Computação na UTFPR, em Apucarana. Trabalho com engenharia de software, inteligência artificial e web fullstack.</p>
+        <div class="acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="link" href="https://github.com/felipe-rodriguesz" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-    </div></section>
-    </div>
-    <div class="final-sections">
-    <section class="section section-projects" id="projetos" aria-labelledby="projects-title"><div class="container">
-      <div class="section-heading centered"><span class="section-kicker">03 / PROJETOS SELECIONADOS</span><h2 id="projects-title">Software que tirei do papel</h2></div>
-      <div class="projects-carousel" data-carousel aria-label="Projetos de Felipe Rodrigues">
-        <div class="projects-viewport" id="projects-viewport" tabindex="0" aria-label="Arraste ou use as setas para ver mais projetos">
-          <div class="projects-track">
-            <article class="featured-card"><div class="featured-image image-art"><img src="assets/meiu.svg" alt="Ilustração: camiseta, protocolo com QR e balança" loading="lazy"><span class="image-index">01 / ENGENHARIA DE SOFTWARE</span></div><div class="featured-body"><h3>MEIU</h3><p>Sistema da UTFPR para a Secretaria de Meio Ambiente de Apucarana registrar e pesar resíduos têxteis. Desenvolvi a fase IV, com testes ponta a ponta; o piloto real é o próximo passo.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/meiu-sema-apu-main" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
-            <article class="featured-card"><div class="featured-image image-devroast"><img src="assets/devroast-home.png" alt="Tela do DevRoast com editor de código" loading="lazy"><span class="image-index">02 / FULLSTACK + IA</span></div><div class="featured-body"><h3>DevRoast</h3><p>Uma IA analisa o código enviado, dá nota e sugere uma versão corrigida. Os piores vão para o ranking. Next.js, TypeScript, tRPC e PostgreSQL.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/devroast" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
-            <article class="featured-card"><div class="featured-image image-art"><img src="assets/leopanet.svg" alt="Ilustração: marcos de uma mão formando o gesto de paz" loading="lazy"><span class="image-index">03 / VISÃO COMPUTACIONAL</span></div><div class="featured-body"><h3>LeopaNet</h3><p>Uma LeNet-5 que lê dígitos e um reconhecedor de gestos pela webcam, da coleta dos dados à aplicação web. Python, PyTorch e scikit-learn.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/LeopaNet" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
-            <article class="featured-card"><div class="featured-image image-tasks"><img src="assets/tasks-dashboard.png" alt="Tela do gerenciador de tarefas com formulário e lista de tarefas" loading="lazy"><span class="image-index">04 / WEB FULLSTACK</span></div><div class="featured-body"><h3>Gerenciador de Tarefas</h3><p>Aplicação com cadastro, login e busca de tarefas. API em Express e PostgreSQL, com autenticação e testes de integração.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/CRUD_de_Tarefas_Express" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
-            <article class="featured-card"><div class="featured-image"><div class="project-art art-payments" aria-hidden="true"><svg class="project-diagram" viewBox="0 0 175 85" aria-hidden="true"><path d="M8 12h44v61H8zM17 25h26M17 36h26M17 47h16M52 42h24"/><path d="M76 42h14m0-28v56m0-56h16m-16 28h16m-16 28h16"/><rect x="106" y="6" width="58" height="16" rx="3"/><rect x="106" y="34" width="40" height="16" rx="3"/><rect x="106" y="62" width="24" height="16" rx="3"/></svg><span>PYTHON · FACADE · STRATEGY</span></div><span class="image-index">05 / PADRÕES DE PROJETO</span></div><div class="featured-body"><h3>InvestPlan</h3><p>Planejador de orçamento e simulador de aportes no terminal, feito em grupo para a disciplina de Engenharia de Software.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
-            <article class="featured-card"><div class="featured-image"><div class="project-art art-prices" aria-hidden="true"><svg class="project-diagram" viewBox="0 0 175 85" aria-hidden="true"><path d="M12 10v58h150M15 27l28 5 23-13 28 25 23-5 38 17"/><circle cx="94" cy="44" r="4" class="diagram-point"/><path d="M94 50v19M118 15h40v16h-40z"/></svg><span>PYTHON · AUTOMAÇÃO</span></div><span class="image-index">06 / AUTOMAÇÃO</span></div><div class="featured-body"><h3>Monitor de Preços</h3><p>Bot do Telegram que consulta na hora o preço de um produto da Amazon Brasil e avisa se ele já chegou ao valor que você quer.</p><a class="card-link" href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a></div></article>
+    </section>
+
+    <section class="rede" id="rede" data-fundo="tinta" aria-labelledby="rede-titulo">
+      <div class="rede-intro">
+        <h2 id="rede-titulo">Desenhe um número de 0 a 9</h2>
+        <p>Uma rede neural que eu treinei vai tentar ler. Ela roda aqui, no seu navegador, e o desenho não sai do seu aparelho.</p>
+      </div>
+      <div class="lousa" data-lousa>
+        <canvas id="lousa" width="840" height="840" role="img" aria-label="Área de desenho. Use o mouse ou o dedo para escrever um número de 0 a 9."></canvas>
+        <p class="lousa-dica">Desenhe aqui</p>
+        <div class="lousa-acoes">
+          <button class="botao botao-contorno" type="button" data-exemplo>Mostrar um exemplo</button>
+          <button class="botao-texto" type="button" data-limpar disabled>Limpar</button>
+        </div>
+      </div>
+      <div class="visao">
+        <figure><canvas data-mapa="entrada" width="28" height="28" aria-hidden="true"></canvas><figcaption>Entrada: 28 por 28 pixels</figcaption></figure>
+        <figure><canvas data-mapa="m1" width="46" height="30" aria-hidden="true"></canvas><figcaption>Primeira camada: 6 filtros reagem a traços e bordas</figcaption></figure>
+        <figure><canvas data-mapa="m2" width="47" height="11" aria-hidden="true"></canvas><figcaption>Segunda camada: 16 filtros combinam os traços em formas</figcaption></figure>
+      </div>
+      <div class="saida">
+        <ol class="digitos" aria-hidden="true" data-digitos><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol>
+        <p class="leitura" role="status" data-leitura>Quanto mais certeza a rede tem, mais pesado fica o número.</p>
+      </div>
+      <p class="rede-rodape">É a LeNet-5 do projeto <a class="link" href="https://github.com/felipe-rodriguesz/LeopaNet" target="_blank" rel="noopener noreferrer">LeopaNet</a>, treinada em PyTorch: 98,92% de acerto nas 10 mil imagens de teste do MNIST. O repositório também tem um reconhecedor de gestos pela webcam.</p>
+    </section>
+
+    <div id="projetos">
+      <section class="projeto meiu" data-fundo="meiu" aria-labelledby="meiu-titulo">
+        <div class="projeto-texto">
+          <h2 id="meiu-titulo">MEIU</h2>
+          <p class="resumo">Um sistema da UTFPR para a Secretaria de Meio Ambiente de Apucarana registrar, receber e pesar resíduos têxteis.</p>
+          <div class="etapas" role="tablist" aria-label="O caminho de um resíduo no sistema" aria-orientation="vertical" data-etapas>
+            <button type="button" role="tab" id="etapa-1" aria-controls="tela-1" aria-selected="true"><strong>Registro</strong><span>Quem gera o resíduo informa tipo e quantidade, sem CPF nem CNPJ.</span></button>
+            <button type="button" role="tab" id="etapa-2" aria-controls="tela-2" aria-selected="false" tabindex="-1"><strong>Protocolo</strong><span>O sistema devolve um QR Code para apresentar no ponto de coleta.</span></button>
+            <button type="button" role="tab" id="etapa-3" aria-controls="tela-3" aria-selected="false" tabindex="-1"><strong>Conferência</strong><span>O operador confere o material e registra o peso real ao lado do declarado.</span></button>
+            <button type="button" role="tab" id="etapa-4" aria-controls="tela-4" aria-selected="false" tabindex="-1"><strong>Relatório</strong><span>A secretaria filtra os registros e exporta os totais para o Excel.</span></button>
           </div>
         </div>
-        <div class="carousel-controls"><button class="carousel-arrow" type="button" data-carousel-prev aria-label="Projetos anteriores">←</button><div class="carousel-dots" data-carousel-dots aria-label="Páginas dos projetos"></div><button class="carousel-arrow" type="button" data-carousel-next aria-label="Próximos projetos">→</button></div>
-      </div>
-      <p class="projects-more"><a class="text-link" href="https://github.com/felipe-rodriguesz?tab=repositories" target="_blank" rel="noopener noreferrer">Ver todos os projetos no GitHub <span aria-hidden="true">↗</span></a></p>
-    </div></section>
-    <section class="section section-contact" id="contato" aria-labelledby="contact-title"><div class="container contact-grid">
-      <div class="contact-intro"><span class="section-kicker">04 / VAMOS CONVERSAR</span><h2 id="contact-title">Gostou do que viu?</h2><p>Se quiser conversar sobre software, IA, meus projetos ou uma oportunidade, pode me chamar.</p><button class="button button-primary" id="copy-email" type="button" data-copy-email data-email="felipe7rodrigues54@gmail.com">Copiar e-mail <span aria-hidden="true">⧉</span></button><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p></div>
-      <div class="contact-panel">
-        <span class="mini-label">ME ENCONTRE TAMBÉM</span>
-        <div class="social-icons" aria-label="Redes sociais">
-          <a class="social-icon" href="https://github.com/felipe-rodriguesz" target="_blank" rel="noopener noreferrer" aria-label="Abrir GitHub de Felipe Rodrigues"><img class="github-icon" src="assets/social/github.svg" alt="" width="23" height="23"></a>
-          <a class="social-icon" href="https://www.linkedin.com/in/felipe-dos-santos-rodrigues-bb187b289/" target="_blank" rel="noopener noreferrer" aria-label="Abrir LinkedIn de Felipe Rodrigues"><img src="assets/social/linkedin.svg" alt="" width="23" height="23"></a>
+        <div class="palco" data-palco>
+          <div class="tela celular" role="tabpanel" id="tela-1" aria-labelledby="etapa-1" data-ativa><img src="assets/projetos/meiu-registro.webp" alt="Tela do formulário com a escolha do tipo de resíduo" width="640" height="1385" loading="lazy"></div>
+          <div class="tela celular" role="tabpanel" id="tela-2" aria-labelledby="etapa-2"><img src="assets/projetos/meiu-protocolo.webp" alt="Tela de registro confirmado, com protocolo e QR Code" width="640" height="1385" loading="lazy"></div>
+          <div class="tela janela" role="tabpanel" id="tela-3" aria-labelledby="etapa-3"><img src="assets/projetos/meiu-conferencia.webp" alt="Painel com peso declarado e peso recebido dos pedidos" width="1600" height="1025" loading="lazy"></div>
+          <div class="tela janela" role="tabpanel" id="tela-4" aria-labelledby="etapa-4"><img src="assets/projetos/meiu-relatorio.webp" alt="Tela de relatórios com filtros e totais" width="1600" height="1025" loading="lazy"></div>
         </div>
-        <button class="contact-detail" type="button" data-copy-email data-email="felipe7rodrigues54@gmail.com" aria-label="Copiar e-mail felipe7rodrigues54@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg><span>felipe7rodrigues54@gmail.com</span></button>
-        <a class="contact-detail" href="tel:+5574991138602"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"></path></svg><span>+55 (74) 99113-8602</span></a>
-        <span class="social-feedback" id="social-feedback" role="status" aria-live="polite"></span>
-      </div>
-    </div></section>
+        <div class="projeto-rodape">
+          <p>Desenvolvi a fase IV sobre o trabalho das equipes anteriores, com testes de ponta a ponta. O piloto real é o próximo passo. As telas usam dados fictícios.</p>
+          <p class="feito-com">NestJS, React, TypeScript, PostgreSQL e Docker</p>
+          <a class="botao" href="https://github.com/felipe-rodriguesz/meiu-sema-apu-main" target="_blank" rel="noopener noreferrer">Ver código do MEIU</a>
+        </div>
+      </section>
+
+      <section class="projeto devroast" data-fundo="devroast" aria-labelledby="devroast-titulo">
+        <h2 id="devroast-titulo">DevRoast</h2>
+        <p class="resumo">Você cola um código e a IA devolve nota, problemas e uma versão corrigida. No modo roast, sem nenhuma delicadeza. Os piores vão para o ranking.</p>
+        <div class="comparador" data-comparador>
+          <pre class="codigo codigo-depois" role="group" aria-label="Código corrigido"><code>app.get('/tasks', async (req, res) =&gt; {
+  const r = await db.query(
+<mark>    'SELECT * FROM tasks WHERE user_id = $1',</mark>
+<mark>    [req.user.id])</mark>
+  res.json(r.rows)
+})</code></pre>
+          <pre class="codigo codigo-antes" role="group" aria-label="Código enviado"><code>app.get('/tasks', async (req, res) =&gt; {
+  const r = await db.query(
+<mark>    'SELECT * FROM tasks WHERE user_id = '</mark>
+<mark>    + req.query.user)</mark>
+  res.json(r.rows)
+})</code></pre>
+          <span class="alca" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="100" step="1" aria-label="Comparar o código enviado com o corrigido" data-faixa>
+        </div>
+        <p class="legenda"><span>Arraste para ver a correção</span><span>Exemplo ilustrativo</span></p>
+        <div class="veredito">
+          <p class="nota"><strong>1,8</strong> de 10</p>
+          <p class="fala" aria-live="polite" data-fala>Juntar a entrada do usuário ao SQL permite injeção. Passe o valor como parâmetro da consulta.</p>
+          <button class="chave" type="button" role="switch" aria-checked="false" data-roast><span class="trilho" aria-hidden="true"></span>Modo roast</button>
+        </div>
+        <div class="projeto-rodape">
+          <p>A resposta do modelo é validada antes de ir para o banco. Nasceu na NLW da Rocketseat.</p>
+          <p class="feito-com">Next.js, TypeScript, tRPC, PostgreSQL e Groq</p>
+          <a class="botao" href="https://github.com/felipe-rodriguesz/devroast" target="_blank" rel="noopener noreferrer">Ver código do DevRoast</a>
+        </div>
+      </section>
+
+      <section class="projeto tarefas" data-fundo="tarefas" aria-labelledby="tarefas-titulo">
+        <h2 id="tarefas-titulo">Gerenciador de tarefas</h2>
+        <p class="resumo">O caminho completo de uma aplicação web: tela, API, banco de dados e testes. Cada pessoa tem sua conta e só enxerga as próprias tarefas.</p>
+        <div class="vitrine">
+          <img class="vitrine-desktop" src="assets/projetos/tarefas-desktop.webp" alt="Painel com formulário de nova tarefa e três tarefas em cartões" width="1440" height="900" loading="lazy">
+          <img class="vitrine-celular" src="assets/projetos/tarefas-celular.webp" alt="O mesmo painel no celular" width="390" height="844" loading="lazy">
+        </div>
+        <div class="projeto-rodape">
+          <p>Login com JWT em cookie HttpOnly, API documentada com Swagger e testes de integração em Jest.</p>
+          <p class="feito-com">Node.js, Express e PostgreSQL</p>
+          <a class="botao" href="https://github.com/felipe-rodriguesz/CRUD_de_Tarefas_Express" target="_blank" rel="noopener noreferrer">Ver código do gerenciador</a>
+        </div>
+      </section>
+
+      <section class="outros" data-fundo="papel" aria-labelledby="outros-titulo">
+        <h2 id="outros-titulo">Mais projetos</h2>
+        <ul>
+          <li><a href="https://github.com/felipe-rodriguesz/Projeto-Engenharia-de-Software" target="_blank" rel="noopener noreferrer"><strong>InvestPlan</strong><span>Planejador de orçamento com Facade e Strategy, feito em grupo</span><span>Python</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/monitor-precos-bot" target="_blank" rel="noopener noreferrer"><strong>Monitor de preços</strong><span>Bot do Telegram que consulta na hora um produto da Amazon Brasil</span><span>Python, Playwright</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/nodejs-tasks-api" target="_blank" rel="noopener noreferrer"><strong>Tasks API</strong><span>API REST sem framework nem dependências</span><span>Node.js</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/SistemaPagamentos" target="_blank" rel="noopener noreferrer"><strong>SistemaPagamentos</strong><span>Aluguéis e reservas com regras testadas, em dupla</span><span>Java, JUnit</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/CompiladorGYH-ANTLR" target="_blank" rel="noopener noreferrer"><strong>Compilador GYH</strong><span>Traduz uma linguagem da disciplina para C, em dupla</span><span>Java, ANTLR</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/Simulador-Mips" target="_blank" rel="noopener noreferrer"><strong>Simulador MIPS</strong><span>Registradores e memória a cada instrução</span><span>Python, GTK 3</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/Projeto-ComunicacaoDeDados" target="_blank" rel="noopener noreferrer"><strong>Comunicação óptica</strong><span>Dois Arduinos trocando dados por luz, em grupo</span><span>C++, Arduino</span></a></li>
+          <li><a href="https://github.com/felipe-rodriguesz/microprocessador_2D" target="_blank" rel="noopener noreferrer"><strong>Simulação térmica 2D</strong><span>Transferência de calor em um chip</span><span>Fortran, MATLAB</span></a></li>
+        </ul>
+      </section>
     </div>
+
+    <section class="sobre" id="sobre" data-fundo="papel" aria-labelledby="sobre-titulo">
+      <h2 id="sobre-titulo">Aprender, construir e entender como funciona</h2>
+      <div class="sobre-texto">
+        <p>Na Engenharia de Computação, encontrei espaço para unir programação e resolução de problemas. Hoje meu foco está em engenharia de software, inteligência artificial e desenvolvimento web fullstack.</p>
+        <p>Também faço parte da RoboAP, a equipe de competição de robótica da UTFPR, onde trabalho no software de robôs autônomos. Lá e nos projetos em grupo, aprendi a investigar erros, testar soluções e trabalhar com pessoas de áreas diferentes.</p>
+      </div>
+      <div class="ferramentas">
+        <h3 id="ferramentas-titulo">O que usei em cada projeto</h3>
+        <div class="filtro" role="group" aria-labelledby="ferramentas-titulo" data-filtro>
+          <button type="button" aria-pressed="false" value="meiu">MEIU</button>
+          <button type="button" aria-pressed="false" value="devroast">DevRoast</button>
+          <button type="button" aria-pressed="false" value="leopanet">LeopaNet</button>
+          <button type="button" aria-pressed="false" value="tarefas">Gerenciador de tarefas</button>
+        </div>
+        <ul class="tecnologias" data-tecnologias>
+          <li data-em="meiu devroast"><img src="assets/skills/typescript.svg" alt="" width="28" height="28">TypeScript</li>
+          <li data-em="tarefas"><img src="assets/skills/javascript.svg" alt="" width="28" height="28">JavaScript</li>
+          <li data-em="meiu devroast"><img src="assets/skills/react.svg" alt="" width="28" height="28">React</li>
+          <li data-em="devroast"><img src="assets/skills/nextjs.svg" alt="" width="28" height="28">Next.js</li>
+          <li data-em="tarefas"><img src="assets/skills/html5.svg" alt="" width="28" height="28">HTML e CSS</li>
+          <li data-em="meiu tarefas"><img src="assets/skills/nodejs.svg" alt="" width="28" height="28">Node.js</li>
+          <li data-em="meiu"><img src="assets/skills/nestjs.svg" alt="" width="28" height="28">NestJS</li>
+          <li data-em="tarefas"><img src="assets/skills/express.svg" alt="" width="28" height="28">Express</li>
+          <li data-em="meiu devroast tarefas"><img src="assets/skills/postgresql.svg" alt="" width="28" height="28">PostgreSQL</li>
+          <li data-em="meiu devroast"><img src="assets/skills/docker.svg" alt="" width="28" height="28">Docker</li>
+          <li data-em="leopanet"><img src="assets/skills/python.svg" alt="" width="28" height="28">Python</li>
+          <li data-em="leopanet"><img src="assets/skills/pytorch.svg" alt="" width="28" height="28">PyTorch</li>
+          <li data-em="leopanet"><img src="assets/skills/scikitlearn.svg" alt="" width="28" height="28">scikit-learn</li>
+          <li data-em="meiu devroast leopanet tarefas"><img src="assets/skills/git.svg" alt="" width="28" height="28">Git</li>
+        </ul>
+        <p class="ferramentas-nota">Nos projetos da graduação também usei Java, C++ e Fortran.</p>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" data-fundo="violeta" aria-labelledby="contato-titulo">
+      <h2 id="contato-titulo">Vamos conversar?</h2>
+      <p>Sobre software, IA, um dos projetos ou uma oportunidade.</p>
+      <div class="email">
+        <a href="mailto:felipe7rodrigues54@gmail.com">felipe7rodrigues54@gmail.com</a>
+        <button class="botao" type="button" data-copiar="felipe7rodrigues54@gmail.com"><span data-rotulo>Copiar e-mail</span></button>
+        <span class="joinha" aria-hidden="true" data-joinha></span>
+        <span class="so-leitor" role="status" data-aviso></span>
+      </div>
+      <ul class="canais">
+        <li><a class="link" href="https://www.linkedin.com/in/felipe-dos-santos-rodrigues-bb187b289/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="link" href="https://github.com/felipe-rodriguesz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="link" href="tel:+5574991138602">+55 (74) 99113-8602</a></li>
+      </ul>
+      <p class="fim"><span>© 2026 Felipe Rodrigues</span><a class="link" href="#inicio">Voltar ao topo</a></p>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container"><span>© 2026 Felipe Rodrigues</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
-  <script src="preloader.js?v=handoff-1" defer></script>
-  <script src="script.js?v=projects-scroll-1" defer></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="motion.js?v=perfil-1" defer></script>
 </body>
 </html>
